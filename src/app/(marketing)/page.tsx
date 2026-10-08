@@ -24,10 +24,10 @@ export const metadata: Metadata = {
 /* ---------------------------------------------------------------- */
 
 const HERO_STATS = [
+  siteStats.discount,
   siteStats.rating,
-  siteStats.routes,
-  siteStats.group,
-  siteStats.support,
+  siteStats.tents,
+  siteStats.languages,
 ];
 
 function Hero() {
@@ -54,39 +54,40 @@ function Hero() {
         <FadeIn y={30} duration={0.7}>
           <p className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-xs font-medium tracking-wide text-muted glass">
             <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
-            Licensed Moroccan travel agency · local organizers since 2016
+            Organized adventure trips around Morocco · family agency from Merzouga
           </p>
         </FadeIn>
 
         <FadeIn delay={0.1} y={30} duration={0.7}>
           <h1 className="mt-6 max-w-4xl font-display text-4xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">
-            Morocco, <span className="text-gradient">beyond the postcard</span>
+            Do you and your family need a <span className="text-gradient">vacation?</span>
           </h1>
         </FadeIn>
 
         <FadeIn delay={0.2} y={24}>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Sahara nights, Atlas ridgelines, blue medinas and Atlantic wind — designed and
-            led by people who grew up on these roads, in groups small enough to share a
-            table.
+            Would you like a trip to Morocco, through the dunes of Merzouga? We do
+            responsible tourism — on your first trip we will give you a 20% discount.
           </p>
         </FadeIn>
 
         <FadeIn delay={0.3} y={24}>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/trips"
+              href="/contact"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-cta px-7 text-sm font-medium text-cta-fg shadow-[0_16px_40px_-16px_var(--cta)] transition-all hover:bg-cta-hover active:scale-[0.98]"
             >
-              Explore trips
+              Contact now
               <ArrowIcon className="size-4" />
             </Link>
-            <Link
-              href="/contact"
+            <a
+              href={`https://wa.me/${siteConfig.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex h-12 items-center justify-center rounded-full border border-border-strong px-7 text-sm font-medium text-text transition-colors hover:border-accent-ink hover:text-accent-ink"
             >
-              Talk to a local organizer
-            </Link>
+              Message us on WhatsApp
+            </a>
           </div>
         </FadeIn>
 
@@ -174,33 +175,95 @@ function Hero() {
 
 const VALUES = [
   {
-    title: "Organizers who live here",
-    body: "Every route is walked by the person selling it — guides born in the valleys, camps run by families we have worked with for years.",
+    title: "We are a family agency",
+    body: "A professional team in the tourist sector in Morocco — the Ait Hammi family, guides born between the dunes of the Sahara.",
   },
   {
-    title: "Groups of twelve, maximum",
-    body: "No 40-seat coaches. Small groups mean the mountain pass stop, the rooftop dinner and the detour all still work.",
+    title: "We do responsible tourism",
+    body: "Trips that share our own nomadic experience and give travellers the authentic desert — for more information, contact us by WhatsApp.",
   },
   {
-    title: "Pricing with no asterisks",
-    body: "What you see includes transport, local guides and the stays we actually recommend. Lunches and tips are listed honestly.",
+    title: "We speak your language",
+    body: "Spanish, French, English, Berber and Arabic — and a little Italian and Portuguese between us.",
   },
   {
-    title: "Plans change — we do too",
-    body: "Free cancellation up to 7 days before departure, and a human on WhatsApp in Morocco for the whole trip.",
+    title: "Prepared for the desert",
+    body: "4x4 vehicles with air conditioning, hotels of 3, 4 or 5 stars and wonderful riads, and nights in the desert in a haima or shelter.",
+  },
+];
+
+const BLOG_TEASERS = [
+  {
+    slug: "mountains-desert",
+    title: "Mountains & Desert",
+    body: "From Saharan dunes to the peaks of the High Atlas — night skies glistening in the thin air and the mighty desert below.",
+  },
+  {
+    slug: "ancient-medinas",
+    title: "Ancient Medinas",
+    body: "The winding medina maze of Fez and the carnivalesque street-theatre of the Djemaa el-Fna in Marrakesh.",
+  },
+  {
+    slug: "moroccan-activities",
+    title: "Moroccan Activities",
+    body: "Camel trekking, hiking, couscous classes, souq shopping — and people-watching from a street café with a mint tea.",
+  },
+  {
+    slug: "traditional-life",
+    title: "Traditional Life",
+    body: "A mixed Arab and Berber population weaving its traditions anew, from the call to prayer to the beat of local hip hop.",
   },
 ];
 
 export default async function HomePage() {
   const [featured, allTrips] = await Promise.all([getFeaturedTrips(3), getTrips()]);
-  const reviews = MOCK_REVIEWS;
+  const reviews = MOCK_REVIEWS.slice(0, 3);
 
   return (
     <>
       <Hero />
 
+      {/* ---------- who we are ---------- */}
+      <section className="section-pad pb-16">
+        <Container>
+          <FadeIn className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold tracking-[0.18em] text-accent-ink uppercase">
+              Who we are
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-semibold text-balance sm:text-4xl">
+              Sons of the Tuareg people from the desert
+            </h2>
+            <p className="mt-6 leading-relaxed text-muted">
+              We are a professional team in the tourist sector in Morocco, we are a family
+              agency, we are your professional guides. We are a group from the Ait Hammi
+              family and we chose the name Bafanatours because our origins date back from
+              the nomads of the Black Africa. We grew up in the &ldquo;khaimas&rdquo;
+              between the dunes, and we are the sons of the Tuareg people from the desert.
+              Our grandparents came from the Black Africa during slavery, and with time
+              they gained freedom and became nomads who survived with their camels, sheep,
+              goats and cattle.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/about"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-cta px-6 text-sm font-medium text-cta-fg transition-all hover:bg-cta-hover"
+              >
+                Meet the team
+                <ArrowIcon className="size-4" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex h-11 items-center justify-center rounded-full border border-border-strong px-6 text-sm font-medium transition-colors hover:border-accent-ink hover:text-accent-ink"
+              >
+                Our services
+              </Link>
+            </div>
+          </FadeIn>
+        </Container>
+      </section>
+
       {/* ---------- destinations ---------- */}
-      <section className="section-pad">
+      <section className="section-pad pt-4">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <FadeIn>
@@ -208,7 +271,7 @@ export default async function HomePage() {
                 Destinations
               </p>
               <h2 className="mt-3 max-w-xl font-display text-3xl font-semibold sm:text-4xl">
-                Five sides of Morocco
+                Dunes, mountains, blue medinas and the Atlantic
               </h2>
             </FadeIn>
             <FadeIn delay={0.1}>
@@ -222,7 +285,7 @@ export default async function HomePage() {
             </FadeIn>
           </div>
 
-          <Stagger className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-5">
+          <Stagger className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {REGIONS.map((region) => (
               <StaggerItem key={region.slug}>
                 <RegionCard
@@ -241,10 +304,10 @@ export default async function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <FadeIn>
               <p className="text-xs font-semibold tracking-[0.18em] text-accent-ink uppercase">
-                Featured trips
+                Our tours
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
-                Where travelers start
+                Trips to the dunes of Merzouga
               </h2>
             </FadeIn>
             <FadeIn delay={0.1}>
@@ -252,7 +315,7 @@ export default async function HomePage() {
                 href="/trips"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink transition-colors hover:text-accent-hover"
               >
-                View all {allTrips.length} trips
+                View all {allTrips.length} tours
                 <ArrowIcon className="size-4" />
               </Link>
             </FadeIn>
@@ -286,13 +349,12 @@ export default async function HomePage() {
               </FadeIn>
               <FadeIn y={40} delay={0.18}>
                 <div className="absolute -right-4 -bottom-8 w-56 rounded-2xl border border-border bg-surface p-5 shadow-2xl">
-                  <RatingStars rating={4.8} reviewCount={286} size="md" />
+                  <RatingStars rating={4.9} reviewCount={83} size="md" />
                   <p className="mt-2 text-sm leading-relaxed text-muted">
-                    “The rare trip where the reality beat the photos.”
+                    “La alegría y entusiasmo tanto de Mustapha como de Mahjoub hacen de tu
+                    viaje un viaje increíble.”
                   </p>
-                  <p className="mt-3 text-xs text-subtle">
-                    — Amira D., traveled March 2026
-                  </p>
+                  <p className="mt-3 text-xs text-subtle">— Comment on our blog, Spain</p>
                 </div>
               </FadeIn>
             </div>
@@ -303,11 +365,12 @@ export default async function HomePage() {
                   How we travel
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
-                  Built by locals, not by a template
+                  The Bafanatours project
                 </h2>
                 <p className="mt-4 max-w-xl leading-relaxed text-muted">
-                  We started this in Marrakech with one 4x4 and a notebook of favorite
-                  roads. The notebook got longer; the standard didn&apos;t move.
+                  Our project means to share our own experience as nomads, to open our
+                  nomadic culture to the rest of the world, and to give the opportunity to
+                  travellers to get the authentic experience in the desert.
                 </p>
               </FadeIn>
 
@@ -343,8 +406,53 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ---------- reviews ---------- */}
+      {/* ---------- blog teaser ---------- */}
       <section className="section-pad">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <FadeIn>
+              <p className="text-xs font-semibold tracking-[0.18em] text-accent-ink uppercase">
+                From the blog
+              </p>
+              <h2 className="mt-3 max-w-xl font-display text-3xl font-semibold text-balance sm:text-4xl">
+                Welcome to our official blog of Bafanatours
+              </h2>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink transition-colors hover:text-accent-hover"
+              >
+                Read the blog
+                <ArrowIcon className="size-4" />
+              </Link>
+            </FadeIn>
+          </div>
+
+          <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {BLOG_TEASERS.map((teaser) => (
+              <StaggerItem key={teaser.slug}>
+                <Link
+                  href={`/blog#${teaser.slug}`}
+                  className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-border-strong"
+                >
+                  <h3 className="font-display text-lg font-semibold">{teaser.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                    {teaser.body}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-accent-ink uppercase">
+                    Read
+                    <ArrowIcon className="size-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </Container>
+      </section>
+
+      {/* ---------- reviews ---------- */}
+      <section className="pb-20">
         <Container>
           <FadeIn className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold tracking-[0.18em] text-accent-ink uppercase">
@@ -398,25 +506,26 @@ export default async function HomePage() {
               <div className="relative flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
                 <div className="max-w-2xl">
                   <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">
-                    Your Morocco starts with one conversation
+                    Your trip to Morocco starts with one message
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-white/80 sm:text-base">
-                    Tell us your dates and what you actually want out of the trip — a
-                    local organizer answers within a day, with a route that fits.
+                    Tell us your dates and what you want out of the trip — a guide from
+                    the family answers on WhatsApp, usually the same day. First trip with
+                    us? You get a 20% discount.
                   </p>
                 </div>
                 <div className="flex shrink-0 flex-wrap gap-3">
                   <Link
-                    href="/trips"
+                    href="/contact"
                     className="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-[#7F3418] transition-transform hover:scale-[1.03] active:scale-100"
                   >
-                    Browse all trips
+                    Contact now
                   </Link>
                   <Link
-                    href="/contact"
+                    href="/trips"
                     className="inline-flex h-12 items-center justify-center rounded-full border border-white/40 px-7 text-sm font-medium text-white transition-colors hover:bg-white/10"
                   >
-                    Contact us
+                    Browse all tours
                   </Link>
                 </div>
               </div>

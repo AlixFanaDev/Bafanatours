@@ -323,13 +323,13 @@ bafanatours/
 
 ## 10. Key takeaways
 
-| Topic | Answer |
-|---|---|
-| Stack | Next.js 16 App Router + React 19 + TS strict + Tailwind v4 + Framer Motion 13 |
-| Only 6 runtime deps | next, react, react-dom, framer-motion, clsx, tailwind-merge |
-| Data | RSC → `lib/trips` (server-only) → `apiFetch` → FastAPI; **mock fallback** on any failure |
-| Client interactivity | Islands: TripBrowser (filters), BookingFlow (wizard), BookingCta, forms, Modal |
-| State | Local `useState` only; theme via `useSyncExternalStore` |
-| No auth / no DB / no middleware | Backend owns them; frontend carries no auth types |
-| Missing in checkout | `backend/`, `nginx/`, Docker files, `PROJECT_PLAN.md` (referenced by README/CI) |
-| Content source | `bafanatours full content.md` — archived original site copy, feeds mock trips |
+| Topic                           | Answer                                                                                   |
+| ------------------------------- | ---------------------------------------------------------------------------------------- |
+| Stack                           | Next.js 16 App Router + React 19 + TS strict + Tailwind v4 + Framer Motion 13            |
+| Only 6 runtime deps             | next, react, react-dom, framer-motion, clsx, tailwind-merge                              |
+| Data                            | RSC → `lib/trips` (server-only) → `apiFetch` → FastAPI; **mock fallback** on any failure |
+| Client interactivity            | Islands: TripBrowser (filters), BookingFlow (wizard), BookingCta, forms, Modal           |
+| State                           | Local `useState` only; theme via `useSyncExternalStore`                                  |
+| No auth / no DB / no middleware | Backend owns them; frontend carries no auth types                                        |
+| Missing in checkout             | `backend/`, `nginx/`, Docker files, `PROJECT_PLAN.md` (referenced by README/CI)          |
+| Content source                  | `bafanatours full content.md` — archived original site copy, feeds mock trips            |

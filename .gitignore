@@ -35,4 +35,6 @@ npm-debug.log*
 
 # docker volumes
 docker/data/
-'bafanatours full content.md'
+
+# local content scratch file (note: currently tracked — `git rm --cached` to untrack)
+"bafanatours full content.md"

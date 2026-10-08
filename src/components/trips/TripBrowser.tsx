@@ -29,6 +29,62 @@ interface TripBrowserProps {
 /* Controls (shared by the desktop sidebar and the mobile sheet)       */
 /* ------------------------------------------------------------------ */
 
+function RegionControls({
+  region,
+  setRegion,
+  /** Counts faceted by every other active filter (duration, search). */
+  counts,
+  anywhereCount,
+}: {
+  region: string | null;
+  setRegion: (value: string | null) => void;
+  counts: Record<string, number>;
+  anywhereCount: number;
+}) {
+  return (
+    <fieldset>
+      <legend className="text-xs font-semibold tracking-[0.14em] text-subtle uppercase">
+        Region
+      </legend>
+      <div className="mt-3 flex flex-col gap-1">
+        <button
+          type="button"
+          onClick={() => setRegion(null)}
+          aria-pressed={region === null}
+          className={cn(
+            "rounded-lg px-3 py-2 text-left text-sm transition-colors",
+            region === null
+              ? "bg-surface-2 font-medium text-text"
+              : "text-muted hover:text-text",
+          )}
+        >
+          Anywhere
+          <span className="float-right text-xs text-subtle">{anywhereCount}</span>
+        </button>
+        {REGIONS.map((item) => (
+          <button
+            key={item.slug}
+            type="button"
+            onClick={() => setRegion(region === item.slug ? null : item.slug)}
+            aria-pressed={region === item.slug}
+            className={cn(
+              "rounded-lg px-3 py-2 text-left text-sm transition-colors",
+              region === item.slug
+                ? "bg-surface-2 font-medium text-text"
+                : "text-muted hover:text-text",
+            )}
+          >
+            {item.name}
+            <span className="float-right text-xs text-subtle">
+              {counts[item.slug] ?? 0}
+            </span>
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 function DurationControls({
   duration,
   setDuration,
@@ -116,6 +172,19 @@ export function TripBrowser({ trips }: TripBrowserProps) {
     [trips, region, duration, search, sort],
   );
 
+  /* Region counts faceted by the *other* active filters — picking a duration
+     or a search term updates the sidebar so its counts always match what a
+     click would actually show. The region filter itself is excluded. */
+  const regionFacet = useMemo(
+    () => filterTrips(trips, { duration, search }),
+    [trips, duration, search],
+  );
+  const regionCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const item of REGIONS) counts[item.slug] = tripsInRegion(regionFacet, item.slug);
+    return counts;
+  }, [regionFacet]);
+
   const activeCount = (region ? 1 : 0) + (duration ? 1 : 0);
 
   const clearAll = () => {
@@ -130,47 +199,12 @@ export function TripBrowser({ trips }: TripBrowserProps) {
       {/* ---------- desktop sidebar ---------- */}
       <aside className="hidden lg:block">
         <div className="sticky top-28 space-y-7 border-r border-border pr-6">
-          <fieldset>
-            <legend className="text-xs font-semibold tracking-[0.14em] text-subtle uppercase">
-              Region
-            </legend>
-            <div className="mt-3 flex flex-col gap-1">
-              <button
-                type="button"
-                onClick={() => setRegion(null)}
-                aria-pressed={region === null}
-                className={cn(
-                  "rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                  region === null
-                    ? "bg-surface-2 font-medium text-text"
-                    : "text-muted hover:text-text",
-                )}
-              >
-                Anywhere
-                <span className="float-right text-xs text-subtle">{trips.length}</span>
-              </button>
-              {REGIONS.map((item) => {
-                const count = tripsInRegion(trips, item.slug);
-                return (
-                  <button
-                    key={item.slug}
-                    type="button"
-                    onClick={() => setRegion(region === item.slug ? null : item.slug)}
-                    aria-pressed={region === item.slug}
-                    className={cn(
-                      "rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                      region === item.slug
-                        ? "bg-surface-2 font-medium text-text"
-                        : "text-muted hover:text-text",
-                    )}
-                  >
-                    {item.name}
-                    <span className="float-right text-xs text-subtle">{count}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
+          <RegionControls
+            region={region}
+            setRegion={setRegion}
+            counts={regionCounts}
+            anywhereCount={regionFacet.length}
+          />
 
           <DurationControls duration={duration} setDuration={setDuration} />
 
@@ -351,7 +385,15 @@ export function TripBrowser({ trips }: TripBrowserProps) {
 
       {/* ---------- mobile filters ---------- */}
       <Modal open={sheetOpen} onClose={() => setSheetOpen(false)} title="Filters">
-        <DurationControls duration={duration} setDuration={setDuration} />
+        <div className="space-y-8">
+          <RegionControls
+            region={region}
+            setRegion={setRegion}
+            counts={regionCounts}
+            anywhereCount={regionFacet.length}
+          />
+          <DurationControls duration={duration} setDuration={setDuration} />
+        </div>
 
         <div className="mt-8 flex items-center justify-between gap-3 border-t border-border pt-5">
           <button

@@ -1,20 +1,20 @@
 export type Theme = "dark" | "light";
 
 export const siteConfig = {
-  name: "BafanaTours",
-  tagline: "Morocco, beyond the postcard",
+  name: "Bafanatours",
+  tagline: "Organized Adventure Trips Around Morocco",
   description:
-    "Small-group Sahara desert tours, Atlas Mountains treks, Chefchaouen escapes and coastal trips across Morocco — designed and led by local organizers.",
+    "A family-run travel agency from the Ait Hammi family in Ksar Khamlia, Merzouga — desert tours from Marrakech, Fes and Casablanca, responsible tourism and authentic Berber and Gnawa experiences.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_GB",
   localeCode: "en-GB",
-  email: "hello@bafanatours.ma",
-  phone: "+212 6 00 00 00 00",
-  whatsapp: "212600000000",
+  email: "info@bafanatours.com",
+  phone: "+212 611 161 201",
+  whatsapp: "212611161201",
   address: {
-    street: "12 Rue Ibn Batouta",
-    city: "Marrakech",
-    postalCode: "40000",
+    street: "Ksar El Khamlia",
+    city: "Merzouga",
+    postalCode: "52202",
     country: "MA",
   },
   social: {
@@ -23,20 +23,27 @@ export const siteConfig = {
     youtube: "https://youtube.com/@bafanatours",
   },
   nav: [
-    { href: "/trips", label: "Trips" },
+    { href: "/trips", label: "Tours" },
     { href: "/destinations", label: "Destinations" },
+    { href: "/services", label: "Services" },
+    { href: "/blog", label: "Blog" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ],
   footer: {
     /** Region links live in the footer's "Destinations" column (from REGIONS). */
     explore: [
-      { href: "/trips", label: "All trips" },
-      { href: "/destinations", label: "All destinations" },
+      { href: "/trips", label: "All tours" },
+      { href: "/services", label: "Services" },
     ],
     company: [
       { href: "/about", label: "About us" },
+      { href: "/blog", label: "Blog" },
       { href: "/contact", label: "Contact" },
+    ],
+    legal: [
+      { href: "/privacy", label: "Privacy policy" },
+      { href: "/terms", label: "Terms of service" },
     ],
   },
 } as const;
@@ -44,12 +51,13 @@ export const siteConfig = {
 /**
  * Shared marketing numbers — declared once, each page picks the subset that
  * fits its story (home hero vs. about) so facts can never drift apart.
+ * Sourced from the agency's own accommodation listing and language offering.
  */
 export const siteStats = {
-  rating: { value: "4.8", label: "average rating" },
-  routes: { value: "38", label: "curated routes" },
-  group: { value: "12", label: "max group size" },
-  support: { value: "24/7", label: "local support" },
-  travelers: { value: "2,400+", label: "travelers hosted" },
-  team: { value: "22", label: "local team members" },
+  rating: { value: "8.2", label: "camp rating · 83 reviews" },
+  discount: { value: "20%", label: "first-trip discount" },
+  languages: { value: "6", label: "languages spoken" },
+  tents: { value: "30", label: "luxury desert tents" },
+  since: { value: "2019", label: "welcoming guests since" },
+  dunes: { value: "1.5 km", label: "from the Erg Chebbi dunes" },
 } as const;

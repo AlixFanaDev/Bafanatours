@@ -10,7 +10,14 @@ export interface StaggerProps {
   delay?: number;
   /** Seconds between each child. */
   stagger?: number;
-  amount?: number;
+  /**
+   * How much of the container must be visible before it animates.
+   * Defaults to `"some"` (any pixel): a numeric threshold can never be
+   * reached when the container is taller than `1/threshold × viewport`
+   * — e.g. a tall trip-results grid — which would leave children stuck
+   * at `opacity: 0` permanently.
+   */
+  amount?: number | "some" | "all";
 }
 
 const containerVariants: Variants = {
@@ -29,7 +36,12 @@ const containerVariants: Variants = {
  * </Stagger>
  * ```
  */
-export function Stagger({ children, className, delay = 0, amount = 0.2 }: StaggerProps) {
+export function Stagger({
+  children,
+  className,
+  delay = 0,
+  amount = "some",
+}: StaggerProps) {
   const reduceMotion = useReducedMotion();
 
   if (reduceMotion) {
@@ -71,7 +83,7 @@ export function StaggerItem({
       };
 
   return (
-    <motion.div className={className} variants={variants}>
+    <motion.div className={className} variants={variants} data-reveal="">
       {children}
     </motion.div>
   );

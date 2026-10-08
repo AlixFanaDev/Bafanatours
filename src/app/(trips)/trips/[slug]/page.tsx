@@ -71,7 +71,7 @@ const FACTS = (trip: NonNullable<Awaited<ReturnType<typeof getTrip>>>) => [
   { label: "Duration", value: `${trip.durationDays} days` },
   { label: "Group size", value: `max ${trip.maxGroupSize}` },
   { label: "Pace", value: trip.difficulty },
-  { label: "Languages", value: "EN · FR · AR" },
+  { label: "Languages", value: "ES · FR · EN · AR · BER" },
 ];
 
 export default async function TripDetailPage({ params }: PageProps) {

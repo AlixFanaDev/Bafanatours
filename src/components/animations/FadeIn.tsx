@@ -12,8 +12,10 @@ export interface FadeInProps {
   y?: number;
   duration?: number;
   once?: boolean;
-  /** How much of the element must be visible before it animates. */
-  amount?: number;
+  /** How much of the element must be visible before it animates. Defaults to
+   *  `"some"` (any pixel) — a numeric threshold can never be reached when the
+   *  element is taller than `1/threshold × viewport`, leaving it invisible. */
+  amount?: number | "some" | "all";
 }
 
 /**
@@ -28,7 +30,7 @@ export function FadeIn({
   y = 24,
   duration = 0.6,
   once = true,
-  amount = 0.25,
+  amount = "some",
 }: FadeInProps) {
   const reduceMotion = useReducedMotion();
 
@@ -43,6 +45,7 @@ export function FadeIn({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, amount }}
       transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
+      data-reveal=""
     >
       {children}
     </motion.div>

@@ -6,37 +6,9 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui";
+import { Logo } from "@/components/layout/Logo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { cn } from "@/lib/utils";
-
-/** Sun-over-dunes mark — pure SVG so it stays crisp at every size. */
-function Logo({ className }: { className?: string }) {
-  return (
-    <span className={cn("flex items-center gap-2.5", className)}>
-      <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
-        <circle cx="16" cy="12.5" r="5.5" className="fill-gold" />
-        <path
-          d="M1.5 24.5c4.5 0 5.6-4 9.4-4s4.6 4 9 4c4 0 5.4-4 10.6-4"
-          className="stroke-accent-ink"
-          strokeWidth="2.2"
-          fill="none"
-          strokeLinecap="round"
-        />
-        <path
-          d="M1.5 29c4.5 0 5.6-3 9.4-3s4.6 3 9 3c4 0 5.4-3 10.6-3"
-          className="stroke-sand"
-          strokeWidth="1.6"
-          fill="none"
-          strokeLinecap="round"
-          opacity="0.7"
-        />
-      </svg>
-      <span className="font-display text-lg font-semibold tracking-tight">
-        {siteConfig.name}
-      </span>
-    </span>
-  );
-}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -76,7 +48,7 @@ export function Navbar() {
     >
       <div className="page-container flex h-16 items-center justify-between gap-4 md:h-20">
         <Link href="/" aria-label={`${siteConfig.name} — home`} className="shrink-0">
-          <Logo />
+          <Logo priority className="h-7 md:h-9" />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${region.name} trips — ${region.keywords.join(", ")}`,
-    description: `${region.description} Browse ${region.name.toLowerCase()} tours run by local organizers.`,
+    description: `${region.description} Browse ${region.name.toLowerCase()} tours run by our family from Ksar Khamlia, Merzouga.`,
     alternates: { canonical: `/destinations/${region.slug}` },
     openGraph: {
       title: `${region.name} trips`,

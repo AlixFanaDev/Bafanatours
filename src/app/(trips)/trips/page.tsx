@@ -6,15 +6,25 @@ import { getTrips } from "@/lib/trips";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "All trips — Sahara, Atlas, coast & medinas",
+  title: "All tours — Sahara, Atlas, Chefchaouen & the coast",
   description:
-    "Browse and filter small-group trips across Morocco: Sahara desert tours, Atlas Mountains treks, Chefchaouen escapes, coastal getaways and imperial city circuits.",
+    "Browse and filter our tours across Morocco: day trips, 1–3 day escapes, 7–8 day desert crossings and imperial city circuits.",
   alternates: { canonical: "/trips" },
   openGraph: {
-    title: "Trips across Morocco",
+    title: "Desert tours across Morocco",
     description:
-      "38 curated routes — Sahara, Atlas, Chefchaouen, coast and imperial cities. Filter by region and length.",
+      "Tours from Marrakech, Fes and Casablanca to Merzouga, Chefchaouen and the Atlantic coast. Filter by region and length.",
     url: "/trips",
+    // Page-level `openGraph` opts the route out of the file-convention image
+    // merge, so the branded card has to be referenced explicitly here.
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Bafanatours — Organized Adventure Trips Around Morocco",
+      },
+    ],
   },
 };
 
@@ -28,11 +38,12 @@ export default async function TripsPage() {
           Browse
         </p>
         <h1 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
-          Trips across Morocco
+          Our tours around Morocco
         </h1>
         <p className="mt-4 leading-relaxed text-muted">
-          {trips.length} curated routes, every one run by a local organizer. Filter by
-          region or length — the results update instantly.
+          {trips.length} tours from Marrakech, Fes, Casablanca and Tangier, every one run
+          by our own family team. Filter by region or length — the results update
+          instantly.
         </p>
       </header>
 

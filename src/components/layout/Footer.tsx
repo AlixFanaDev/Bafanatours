@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui";
+import { Logo } from "@/components/layout/Logo";
 import { REGIONS } from "@/config/regions";
 
 function SocialIcon({
@@ -35,7 +36,7 @@ export function Footer() {
       <Container className="py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="max-w-xs">
-            <p className="font-display text-lg font-semibold">{siteConfig.name}</p>
+            <Logo className="h-9" />
             <p className="mt-3 text-sm leading-relaxed text-muted">
               {siteConfig.description}
             </p>
@@ -126,9 +127,21 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {siteConfig.name} SARL — Marrakech, Morocco
+            © {year} {siteConfig.name} — {siteConfig.address.street},{" "}
+            {siteConfig.address.city}, Morocco
           </p>
-          <p>Licensed Moroccan travel agency · AT 0000/2026</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            {siteConfig.footer.legal.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="transition-colors hover:text-text"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+          <p>Family-run travel agency · Ksar Khamlia, Merzouga · since 2019</p>
         </div>
       </Container>
     </footer>

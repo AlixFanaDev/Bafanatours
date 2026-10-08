@@ -418,7 +418,7 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
         <p className="mt-3 px-1 text-xs leading-relaxed text-subtle">
           Questions first?{" "}
           <Link href="/contact" className="text-accent-ink underline underline-offset-4">
-            Talk to an organizer
+            Talk to a guide
           </Link>
         </p>
       </aside>

@@ -1,4 +1,4 @@
-import { DURATION_BUCKETS } from "@/config/regions";
+import { DURATION_BUCKETS, regionLabel } from "@/config/regions";
 import type { Trip, TripFilters, TripListItem, TripSort } from "@/types/trip";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1";
@@ -82,11 +82,29 @@ export function toListItem(trip: Trip): TripListItem {
   };
 }
 
+/** Everything a search token may match for one trip — order-insensitive. */
+function searchHaystack(trip: TripListItem): string {
+  return (
+    [trip.title, trip.summary, trip.region, regionLabel(trip.region), trip.tags.join(" ")]
+      .join(" ")
+      .toLowerCase()
+      // "4×4" in titles should also match a typed "4x4".
+      .replace(/×/g, "x")
+  );
+}
+
 export function filterTrips(
   trips: TripListItem[],
   filters: TripFilters = {},
 ): TripListItem[] {
-  const query = filters.search?.trim().toLowerCase();
+  /* Every word must appear somewhere in the trip (any order), so
+     "fes merzouga" matches "Fes to Merzouga" instead of being a phrase match. */
+  const tokens = filters.search
+    ?.trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .map((token) => token.replace(/×/g, "x"))
+    .filter(Boolean);
 
   let result = trips.filter((trip) => {
     if (filters.region && trip.region !== filters.region) return false;
@@ -98,10 +116,9 @@ export function filterTrips(
       }
     }
 
-    if (query) {
-      const haystack =
-        `${trip.title} ${trip.summary} ${trip.region} ${trip.tags.join(" ")}`.toLowerCase();
-      if (!haystack.includes(query)) return false;
+    if (tokens?.length) {
+      const haystack = searchHaystack(trip);
+      if (!tokens.every((token) => haystack.includes(token))) return false;
     }
 
     return true;

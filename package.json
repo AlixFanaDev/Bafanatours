@@ -5,8 +5,10 @@
   "description": "Morocco travel experiences — discovery and booking platform",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "rm -rf .next/server/route-cache",
     "build": "next build",
     "start": "next start",
+    "clean": "rm -rf .next out tsconfig.tsbuildinfo",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",

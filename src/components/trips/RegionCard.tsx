@@ -26,7 +26,7 @@ export function RegionCard({
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
 
-      {typeof tripCount === "number" && (
+      {typeof tripCount === "number" && tripCount > 0 && (
         <span className="absolute top-3 right-3 rounded-full border border-white/25 bg-black/40 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
           {pluralize(tripCount, "trip")}
         </span>

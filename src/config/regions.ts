@@ -21,25 +21,25 @@ export const REGIONS: Region[] = [
     name: "Sahara Desert",
     shortName: "Sahara",
     description:
-      "Sleep under the stars in Erg Chebbi, ride camels over dunes and cross the Draa valley in a 4x4.",
+      "Ride camels over the dunes of Erg Chebbi and Zagora, then sleep in a haima between the sand with drums around the campfire.",
     heroImage: unsplash("photo-1489573280374-2e193c63726c", 1600),
-    keywords: ["Merzouga desert tours", "Erg Chebbi", "Sahara camp"],
+    keywords: ["Merzouga desert tours", "Erg Chebbi", "Zagora"],
   },
   {
     slug: "atlas",
     name: "Atlas Mountains",
     shortName: "Atlas",
     description:
-      "Trek Toubkal, walk terraced Berber villages and breathe thin air above the cloud line.",
+      "Every desert route crosses the High Atlas by the Tizi n'Tichka pass or the Middle Atlas through Ifrane and Azrou — Berber hamlets, kasbahs and cedar forest.",
     heroImage: unsplash("photo-1527528635755-d2ed9370e552", 1600),
-    keywords: ["Mount Toubkal trek", "Imlil valleys", "Berber villages"],
+    keywords: ["High Atlas", "Tizi n'Tichka", "Berber villages"],
   },
   {
     slug: "chefchaouen",
     name: "Chefchaouen",
     shortName: "Chefchaouen",
     description:
-      "Wander the indigo maze of the Rif, sip mint tea on rooftop terraces and hike to the Spanish Mosque.",
+      "Wander the indigo maze of the Rif, sip mint tea on rooftop terraces and walk to the Spanish Mosque above the blue city.",
     heroImage: unsplash("photo-1593350054764-2ea4054328ba", 1600),
     keywords: ["blue city", "Rif mountains", "Akchour"],
   },
@@ -48,18 +48,18 @@ export const REGIONS: Region[] = [
     name: "Atlantic Coast",
     shortName: "Coast",
     description:
-      "Surf at Taghazout, wander Essaouira's ramparts and chase argan-scented wind between dunes and ocean.",
+      "Sea wind and ramparts in Essaouira, argan cooperatives on the road, surf at Taghazout and fresh sardines in Agadir.",
     heroImage: unsplash("photo-1596034673118-205e8541ed89", 1600),
-    keywords: ["Essaouira", "Taghazout surf", "coastal Morocco"],
+    keywords: ["Essaouira", "Taghazout surf", "Agadir beach"],
   },
   {
     slug: "imperial",
     name: "Imperial Cities",
     shortName: "Cities",
     description:
-      "Marrakech, Fes, Meknes and Rabat — palaces, madrasas and souks guided by people who grew up in them.",
+      "Casablanca, Rabat, Fes and Marrakech — the Hassan II Mosque, the medinas, the tanneries and the squares where the old caravan routes still end.",
     heroImage: unsplash("photo-1539020140153-e479b8c22e70", 1600),
-    keywords: ["Marrakech medina", "Fes tannery", "kasbahs"],
+    keywords: ["Marrakech medina", "Fes medina", "kasbahs"],
   },
 ];
 

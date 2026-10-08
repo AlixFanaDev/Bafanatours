@@ -1,10 +1,11 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { ogLogoBox, ogLogoDataUri } from "@/lib/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "BafanaTours — Morocco, beyond the postcard";
+export const alt = "Bafanatours — Organized Adventure Trips Around Morocco";
 
 /** Self-hosted display font for OG rendering (no network at request time).
  * Must be TTF/OTF/WOFF — satori (next/og) does not accept WOFF2. */
@@ -18,7 +19,8 @@ export async function loadOgFont() {
 }
 
 export default async function OpengraphImage() {
-  const fonts = await loadOgFont();
+  const [fonts, logo] = await Promise.all([loadOgFont(), ogLogoDataUri()]);
+  const logoBox = ogLogoBox(64);
 
   return new ImageResponse(
     <div
@@ -34,37 +36,38 @@ export default async function OpengraphImage() {
         fontFamily: "Space Grotesk",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-        <div
+      <div style={{ display: "flex", alignItems: "center" }}>
+        <img
+          src={logo}
+          alt="Bafanatours"
+          width={logoBox.width}
+          height={logoBox.height}
           style={{
-            width: 56,
-            height: 56,
-            borderRadius: 999,
-            background: "#E3B568",
-            display: "flex",
+            width: logoBox.width,
+            height: logoBox.height,
+            display: "block",
           }}
         />
-        <div style={{ fontSize: 34, letterSpacing: -1 }}>BafanaTours</div>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 940 }}>
         <div style={{ fontSize: 76, lineHeight: 1.05, letterSpacing: -2.5 }}>
-          Morocco, beyond the postcard
+          Organized adventure trips around Morocco
         </div>
         <div style={{ fontSize: 30, color: "#A5A1AB", lineHeight: 1.35 }}>
-          Sahara nights · Atlas ridgelines · Blue medinas — small groups, local
-          organizers.
+          Sahara nights · Atlas passes · Blue medinas · Imperial cities — a family agency
+          from Merzouga.
         </div>
       </div>
 
       <div style={{ display: "flex", gap: 14, fontSize: 24, color: "#E3B568" }}>
         <span>SAHARA</span>
         <span style={{ color: "#57534E" }}>/</span>
-        <span>ATLAS MOUNTAINS</span>
+        <span>ATLAS</span>
         <span style={{ color: "#57534E" }}>/</span>
-        <span>CHEFCHAOUEN</span>
+        <span>MEDINAS</span>
         <span style={{ color: "#57534E" }}>/</span>
-        <span>ATLANTIC COAST</span>
+        <span>COAST</span>
       </div>
     </div>,
     { ...size, fonts },

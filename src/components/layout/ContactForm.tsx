@@ -27,7 +27,7 @@ export function ContactForm() {
         <div>
           <h2 className="font-display text-lg font-semibold">Message on its way</h2>
           <p className="mt-1 text-sm text-muted">
-            A local organizer replies within one working day — usually much sooner.
+            A guide from the family replies within one working day — usually much sooner.
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={() => setSent(false)}>
@@ -71,7 +71,7 @@ export function ContactForm() {
         <Select label="I'm interested in" name="topic" defaultValue="trip">
           <option value="trip">A specific trip</option>
           <option value="custom">A custom / private itinerary</option>
-          <option value="organizer">Becoming an organizer</option>
+          <option value="guide">Becoming a guide with us</option>
           <option value="other">Something else</option>
         </Select>
       </div>

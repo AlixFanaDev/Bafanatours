@@ -1,0 +1,38 @@
+# dependencies / builds
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.mypy_cache/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# editors / os
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# logs
+*.log
+npm-debug.log*
+
+# docker volumes
+docker/data/
+'bafanatours full content.md'

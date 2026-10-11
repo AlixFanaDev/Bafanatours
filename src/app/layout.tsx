@@ -5,6 +5,7 @@ import "@/styles/globals.css";
 import { siteConfig } from "@/config/site";
 import { HydrationMarker } from "@/components/layout/HydrationMarker";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { ReducedMotionProvider } from "@/components/animations";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -106,14 +107,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* `reducedMotion="user"` makes every Framer Motion animation in the
             app honour the OS-level prefers-reduced-motion setting. */}
         <MotionConfig reducedMotion="user">
-          <HydrationMarker />
-          <a
-            href="#content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-cta focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-cta-fg"
-          >
-            Skip to content
-          </a>
-          {children}
+          <ReducedMotionProvider>
+            <HydrationMarker />
+            <a
+              href="#content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-cta focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-cta-fg"
+            >
+              Skip to content
+            </a>
+            {children}
+          </ReducedMotionProvider>
         </MotionConfig>
         <script
           type="application/ld+json"

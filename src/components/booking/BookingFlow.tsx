@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Badge, Button, Input, Textarea, CheckIconLarge } from "@/components/ui";
 import { StepIndicator } from "@/components/booking/StepIndicator";
 import { TripSummary } from "@/components/booking/TripSummary";
@@ -14,6 +14,7 @@ import {
 } from "@/lib/booking";
 import { formatDeparture, todayISO } from "@/lib/utils";
 import type { Trip } from "@/types/trip";
+import { useReducedMotionContext } from "@/components/animations";
 
 type TripLite = Pick<Trip, "id" | "slug" | "title" | "departures" | "maxGroupSize">;
 
@@ -32,7 +33,7 @@ const STEPS = [
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionContext();
 
   // the client picks any date from today onward
   const today = todayISO();

@@ -34,6 +34,11 @@ const TEAM = [
     role: "Professional Guide",
     body: "Welcome everyone to Morocco, I am and I will be your travel guide for Morocco, if you need help or any doubt about our routes you can contact me.",
   },
+  {
+    name: "Abdelali",
+    role: "Professional photographer",
+    body: "I professinal phtogragher that will help you memories the must beautiful moments in your life "
+  }
 ];
 
 const GOOD_TO_KNOW = [

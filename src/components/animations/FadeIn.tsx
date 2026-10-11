@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useReducedMotionContext } from "./ReducedMotionContext";
 
 export interface FadeInProps {
   children: ReactNode;
@@ -32,7 +33,7 @@ export function FadeIn({
   once = true,
   amount = "some",
 }: FadeInProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionContext();
 
   if (reduceMotion) {
     return <div className={className}>{children}</div>;

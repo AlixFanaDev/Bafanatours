@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionContext } from "@/components/animations";
 
 /**
  * Root template → every navigation gets a Framer Motion page transition.
@@ -8,7 +9,7 @@ import { motion, useReducedMotion } from "framer-motion";
  * that work across route groups.
  */
 export default function Template({ children }: { children: React.ReactNode }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionContext();
 
   if (reduceMotion) return <>{children}</>;
 

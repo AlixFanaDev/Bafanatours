@@ -1,10 +1,11 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useMounted } from "@/hooks/useMounted";
 import { cn } from "@/lib/utils";
+import { useReducedMotionContext } from "@/components/animations";
 
 export interface ModalProps {
   open: boolean;
@@ -34,7 +35,7 @@ export function Modal({
   size = "md",
   children,
 }: ModalProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionContext();
   const panelRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   const titleId = useId();

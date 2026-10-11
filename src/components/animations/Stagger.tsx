@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { useReducedMotionContext } from "./ReducedMotionContext";
 
 export interface StaggerProps {
   children: ReactNode;
@@ -42,7 +43,7 @@ export function Stagger({
   delay = 0,
   amount = "some",
 }: StaggerProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionContext();
 
   if (reduceMotion) {
     return <div className={className}>{children}</div>;
@@ -69,18 +70,18 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionContext();
 
-  const variants: Variants = reduceMotion
-    ? { hidden: { opacity: 1 }, visible: { opacity: 1 } }
-    : {
-        hidden: { opacity: 0, y: 22 },
-        visible: {
+  const variants: Variants = {
+    hidden: reduceMotion ? { opacity: 1 } : { opacity: 0, y: 22 },
+    visible: reduceMotion
+      ? { opacity: 1 }
+      : {
           opacity: 1,
           y: 0,
           transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
         },
-      };
+  };
 
   return (
     <motion.div className={className} variants={variants} data-reveal="">

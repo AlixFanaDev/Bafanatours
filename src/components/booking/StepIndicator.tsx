@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { CheckIcon } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import { useReducedMotionContext } from "@/components/animations";
 
 export interface Step {
   id: string;
@@ -17,7 +18,7 @@ interface StepIndicatorProps {
 
 /** Animated multi-step progress indicator (labels collapse on mobile). */
 export function StepIndicator({ steps, current, className }: StepIndicatorProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionContext();
 
   return (
     <div className={cn("w-full", className)}>

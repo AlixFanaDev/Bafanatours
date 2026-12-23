@@ -32,8 +32,8 @@ export interface Trip {
   notIncluded: string[];
   durationDays: number;
   maxGroupSize: number;
-  rating: number;
-  reviewCount: number;
+  /** Editorial order, 1 first — drives "Featured" and the landing page. */
+  featuredRank: number;
   images: TripImage[];
   tags: string[];
   departures: DepartureDate[];
@@ -49,8 +49,8 @@ export interface TripListItem {
   summary: string;
   durationDays: number;
   maxGroupSize: number;
-  rating: number;
-  reviewCount: number;
+  /** Editorial order, 1 first — drives "Featured" and the landing page. */
+  featuredRank: number;
   images: TripImage[];
   tags: string[];
   difficulty: Trip["difficulty"];
@@ -65,7 +65,7 @@ export interface PaginatedTrips {
   pages: number;
 }
 
-export type TripSort = "featured" | "rating" | "duration";
+export type TripSort = "featured" | "duration";
 
 export interface TripFilters {
   search?: string | null;

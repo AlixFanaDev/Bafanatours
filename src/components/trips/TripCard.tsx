@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui";
-import { RatingStars } from "@/components/trips/RatingStars";
 import { regionLabel } from "@/config/regions";
 import { pluralize } from "@/lib/utils";
 import type { TripListItem } from "@/types/trip";
@@ -10,13 +9,7 @@ import type { TripListItem } from "@/types/trip";
  * Trip card used on the landing page, listing grid and destination pages.
  * The whole card is one link target.
  */
-export function TripCard({
-  trip,
-  priority = false,
-}: {
-  trip: TripListItem;
-  priority?: boolean;
-}) {
+export function TripCard({ trip }: { trip: TripListItem }) {
   const cover = trip.images[0];
   const imageAlt = cover?.alt ?? trip.title;
 
@@ -32,7 +25,6 @@ export function TripCard({
               src={cover.url}
               alt={imageAlt}
               fill
-              priority={priority}
               sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
             />
@@ -48,7 +40,7 @@ export function TripCard({
               {regionLabel(trip.region)}
             </Badge>
             <Badge tone="gold" size="sm" className="border-transparent">
-              {pluralize(trip.durationDays, "day")}
+              {trip.durationDays} {pluralize(trip.durationDays, "day")}
             </Badge>
           </div>
         </div>
@@ -58,11 +50,6 @@ export function TripCard({
             <h3 className="font-display text-lg leading-snug font-semibold text-balance transition-colors group-hover:text-accent-ink">
               {trip.title}
             </h3>
-            <RatingStars
-              rating={trip.rating}
-              reviewCount={trip.reviewCount}
-              className="mt-0.5 shrink-0"
-            />
           </div>
 
           <p className="line-clamp-2 text-sm leading-relaxed text-muted">

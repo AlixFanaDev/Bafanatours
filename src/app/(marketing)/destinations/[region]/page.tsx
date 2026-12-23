@@ -132,7 +132,7 @@ export default async function RegionPage({ params }: PageProps) {
             </p>
             <div className="mt-7">
               <Button href={`/trips?region=${region.slug}`} size="md" withArrow>
-                See all {pluralize(trips.length, "trip")}
+                See all {trips.length} {pluralize(trips.length, "trip")}
               </Button>
             </div>
           </FadeIn>

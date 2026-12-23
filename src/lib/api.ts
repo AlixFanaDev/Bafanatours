@@ -73,8 +73,7 @@ export function toListItem(trip: Trip): TripListItem {
     summary: trip.summary,
     durationDays: trip.durationDays,
     maxGroupSize: trip.maxGroupSize,
-    rating: trip.rating,
-    reviewCount: trip.reviewCount,
+    featuredRank: trip.featuredRank,
     images: trip.images,
     tags: trip.tags,
     difficulty: trip.difficulty,
@@ -131,12 +130,10 @@ export function filterTrips(
 function sortTrips(trips: TripListItem[], sort: TripSort): TripListItem[] {
   const sorted = [...trips];
   switch (sort) {
-    case "rating":
-      return sorted.sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
     case "duration":
       return sorted.sort((a, b) => a.durationDays - b.durationDays);
     case "featured":
     default:
-      return sorted.sort((a, b) => b.rating * b.reviewCount - a.rating * a.reviewCount);
+      return sorted.sort((a, b) => a.featuredRank - b.featuredRank);
   }
 }

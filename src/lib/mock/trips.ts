@@ -58,8 +58,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunches", "Drinks", "Tips", "Travel insurance"],
     durationDays: 2,
     maxGroupSize: 8,
-    rating: 4.7,
-    reviewCount: 86,
+    featuredRank: 11,
     images: [
       img(
         "photo-1535190823090-3c159ed10a97",
@@ -142,8 +141,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunches", "Drinks", "Tips", "Travel insurance"],
     durationDays: 3,
     maxGroupSize: 8,
-    rating: 4.8,
-    reviewCount: 112,
+    featuredRank: 5,
     images: [
       img(
         "photo-1489573280374-2e193c63726c",
@@ -232,8 +230,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunches", "Drinks", "Tips", "Travel insurance"],
     durationDays: 3,
     maxGroupSize: 8,
-    rating: 4.9,
-    reviewCount: 184,
+    featuredRank: 1,
     images: [
       img(
         "photo-1523044883946-4b4ad5c9bf45",
@@ -321,8 +318,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunches", "Drinks", "Tips", "Travel insurance"],
     durationDays: 3,
     maxGroupSize: 8,
-    rating: 4.8,
-    reviewCount: 97,
+    featuredRank: 7,
     images: [
       img(
         "photo-1535190823090-3c159ed10a97",
@@ -413,8 +409,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunches", "Monument entry fees", "Drinks", "Tips", "Travel insurance"],
     durationDays: 4,
     maxGroupSize: 8,
-    rating: 4.7,
-    reviewCount: 74,
+    featuredRank: 12,
     images: [
       img(
         "photo-1519594445471-0e5f86b3fb09",
@@ -485,8 +480,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Drinks", "Tips", "Camel ride (can be added)", "Travel insurance"],
     durationDays: 1,
     maxGroupSize: 6,
-    rating: 4.9,
-    reviewCount: 64,
+    featuredRank: 15,
     images: [
       img(
         "photo-1571406761713-615eb52fb588",
@@ -556,8 +550,7 @@ export const MOCK_TRIPS: Trip[] = [
     ],
     durationDays: 1,
     maxGroupSize: 10,
-    rating: 4.8,
-    reviewCount: 132,
+    featuredRank: 4,
     images: [
       img(
         "photo-1519594445471-0e5f86b3fb09",
@@ -631,8 +624,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunch on day 2", "Drinks", "Tips", "Travel insurance"],
     durationDays: 2,
     maxGroupSize: 8,
-    rating: 4.7,
-    reviewCount: 71,
+    featuredRank: 14,
     images: [
       img(
         "photo-1539020140153-e479b8c22e70",
@@ -706,8 +698,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunch on day 1", "Drinks", "Tips", "Travel insurance"],
     durationDays: 2,
     maxGroupSize: 10,
-    rating: 4.8,
-    reviewCount: 95,
+    featuredRank: 8,
     images: [
       img(
         "photo-1593350054764-2ea4054328ba",
@@ -781,8 +772,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunch on day 1", "Drinks", "Water sports", "Tips", "Travel insurance"],
     durationDays: 2,
     maxGroupSize: 10,
-    rating: 4.7,
-    reviewCount: 108,
+    featuredRank: 6,
     images: [
       img(
         "photo-1596034673118-205e8541ed89",
@@ -864,8 +854,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunches on days 1 and 2", "Surf lessons", "Drinks", "Tips"],
     durationDays: 3,
     maxGroupSize: 10,
-    rating: 4.6,
-    reviewCount: 74,
+    featuredRank: 13,
     images: [
       img(
         "photo-1621621155905-b887f3e00f38",
@@ -943,8 +932,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunch on day 1", "Drinks", "Tips", "Travel insurance"],
     durationDays: 3,
     maxGroupSize: 10,
-    rating: 4.7,
-    reviewCount: 62,
+    featuredRank: 16,
     images: [
       img(
         "photo-1569383746724-6f1b882b8f46",
@@ -1033,8 +1021,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Alcoholic drinks", "Tips", "Travel insurance", "Sleeping bag hire"],
     durationDays: 4,
     maxGroupSize: 8,
-    rating: 4.8,
-    reviewCount: 57,
+    featuredRank: 17,
     difficulty: "moderate",
     images: [
       img(
@@ -1125,8 +1112,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunches", "Monument entry fees", "Drinks", "Tips", "Travel insurance"],
     durationDays: 4,
     maxGroupSize: 8,
-    rating: 4.8,
-    reviewCount: 93,
+    featuredRank: 9,
     images: [
       img(
         "photo-1489573280374-2e193c63726c",
@@ -1237,8 +1223,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Flights", "Lunches", "Drinks", "Tips", "Travel insurance"],
     durationDays: 6,
     maxGroupSize: 10,
-    rating: 4.8,
-    reviewCount: 88,
+    featuredRank: 10,
     images: [
       img(
         "photo-1564507004663-b6dfb3c824d5",
@@ -1366,8 +1351,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunches", "Monument entry fees", "Drinks", "Tips", "Travel insurance"],
     durationDays: 8,
     maxGroupSize: 10,
-    rating: 4.9,
-    reviewCount: 67,
+    featuredRank: 3,
     images: [
       img(
         "photo-1519594445471-0e5f86b3fb09",
@@ -1487,8 +1471,7 @@ export const MOCK_TRIPS: Trip[] = [
     notIncluded: ["Lunches (except day 7)", "Entry fees", "Drinks", "Tips"],
     durationDays: 7,
     maxGroupSize: 10,
-    rating: 4.9,
-    reviewCount: 78,
+    featuredRank: 2,
     images: [
       img(
         "photo-1523044883946-4b4ad5c9bf45",
@@ -1521,49 +1504,5 @@ export const MOCK_TRIPS: Trip[] = [
     ],
     difficulty: "easy",
     createdAt: "2026-01-06T10:00:00Z",
-  },
-];
-
-/** Sample reviews used by the detail page while the API is offline. */
-export const MOCK_REVIEWS = [
-  {
-    id: "r-001",
-    tripId: "t-003",
-    authorName: "A reader of our blog",
-    country: "Spain",
-    rating: 5,
-    comment:
-      "Hermosa experiencia en Marruecos!! Los paisajes son increíbles, cada lugar tiene su magia única e inigualable. El trato amoroso, la alegría y entusiasmo tanto de Mustapha como de Mahjoub hacen de tu viaje un viaje increíble. Regresaré muy pronto al calor de la gente de Marruecos… siempre felices. Gracias gracias!!!",
-    createdAt: "2026-06-18T18:20:00Z",
-  },
-  {
-    id: "r-002",
-    tripId: "t-003",
-    authorName: "Tom & Aisha",
-    country: "United Kingdom",
-    rating: 5,
-    comment:
-      "Mustapha took care of everything from the first message to the last sunrise on the dunes. The camp dinner with the drums was the night we will talk about for years.",
-    createdAt: "2026-05-02T09:05:00Z",
-  },
-  {
-    id: "r-003",
-    tripId: "t-004",
-    authorName: "Jonas K.",
-    country: "Germany",
-    rating: 4,
-    comment:
-      "Three days feel tight for the drive from Fes — bring a book for the road. The Todra Gorges and the dunes themselves are unforgettable.",
-    createdAt: "2026-04-27T14:40:00Z",
-  },
-  {
-    id: "r-004",
-    tripId: "t-005",
-    authorName: "Sofia R.",
-    country: "Spain",
-    rating: 5,
-    comment:
-      "From the Hassan II Mosque to the last dune of Erg Chebbi in four days — perfectly paced, and the family treated us like one of their own.",
-    createdAt: "2026-07-11T07:30:00Z",
   },
 ];

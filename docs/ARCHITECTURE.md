@@ -28,7 +28,7 @@ flowchart LR
         V1 --> DB
     end
 
-    MOCK["📦 src/lib/mock/trips.ts<br/>MOCK_TRIPS · MOCK_REVIEWS<br/>(fallback, build always passes)"]
+    MOCK["📦 src/lib/mock/trips.ts<br/>MOCK_TRIPS<br/>(fallback, build always passes)"]
 
     U --> RL --> TPL --> PAGES
     PAGES --> SHELL
@@ -51,14 +51,14 @@ flowchart TD
     subgraph M["(marketing) — layout → SiteShell"]
         HOME["/ <br/>hero search · 5 regions · featured trips<br/>revalidate 300"]
         ABOUT["/about <br/>static brand story"]
-        CONTACT["/contact <br/>FAQ + ContactForm (simulated)"]
+        CONTACT["/contact <br/>FAQ + ContactForm (opens WhatsApp)"]
         DEST["/destinations <br/>REGIONS grid · revalidate 3600"]
         DESTR["/destinations/[region] <br/>filtered trips · generateStaticParams"]
     end
 
     subgraph TR["(trips) — layout → SiteShell"]
         LIST["/trips <br/>getTrips() → TripBrowser · revalidate 300"]
-        DETAIL["/trips/[slug] <br/>trip + reviews + related · JSON-LD · revalidate 3600"]
+        DETAIL["/trips/[slug] <br/>trip + related · JSON-LD · revalidate 3600"]
         OG["/trips/[slug]/opengraph-image<br/>dynamic OG PNG"]
     end
 
@@ -92,17 +92,17 @@ flowchart TD
         UI["ui/<br/>Button Card Badge Container Input Modal Skeleton Icons"]
         ANIM["animations/<br/>FadeIn Stagger Parallax"]
         LAY["layout/<br/>SiteShell Navbar Footer ThemeToggle ContactForm"]
-        TRP["trips/<br/>TripBrowser TripCard TripGallery RegionCard<br/>RatingStars ItineraryTimeline BookingCta ReviewSection"]
+        TRP["trips/<br/>TripBrowser TripCard TripGallery RegionCard<br/>ItineraryTimeline BookingCta"]
         BKC["booking/<br/>BookingFlow StepIndicator TripSummary"]
     end
 
     subgraph LIB["src/lib"]
         API["api.ts<br/>apiFetch · ApiError · filterTrips · sortTrips · toListItem"]
-        TRIPS["trips.ts (server-only)<br/>getTrips getTrip getTripSlugs getTripReviews getFeaturedTrips"]
+        TRIPS["trips.ts (server-only)<br/>getTrips getTrip getTripSlugs getFeaturedTrips"]
         BOOK["booking.ts<br/>createBooking → POST /bookings"]
         SEO["seo.ts<br/>JSON-LD builders"]
         UTILS["utils.ts<br/>cn() formatDate formatDeparture pluralize todayISO"]
-        MOCKD["mock/trips.ts<br/>MOCK_TRIPS · MOCK_REVIEWS (749 lines)"]
+        MOCKD["mock/trips.ts<br/>MOCK_TRIPS (749 lines)"]
     end
 
     subgraph HOOKS["src/hooks"]
@@ -172,26 +172,16 @@ sequenceDiagram
 sequenceDiagram
     participant P as /booking/[tripId] (RSC)
     participant F as BookingFlow (client)
-    participant K as lib/booking.ts
-    participant A as lib/api.ts
-    participant B as FastAPI POST /bookings
+    participant E as lib/enquiry.ts
+    participant W as WhatsApp / email app
 
     P->>P: resolve trip by id or slug (getTrips/getTrip)
     P->>F: trip, initialDate (?date), initialPax (?pax)
     F->>F: 3 steps: Dates → Details → Review<br/>validation (email/phone regex, terms)
-    F->>K: createBooking(input)
-    K->>A: apiFetch POST /bookings
-    A->>B: {tripId, departureDate, participants, contact}
-    alt success
-        B-->>K: {reference}
-        K-->>F: confirmation screen
-    else 409 sold out / 422 invalid
-        B-->>K: error
-        K-->>F: throw Error (user-facing message)
-    else network failure (status 0)
-        A--xK: throw
-        K-->>F: simulated reference "BT-XXXXXX" (offline:true)
-    end
+    F->>E: enquiryLinks(subject, lines)
+    E-->>F: pre-filled wa.me and mailto links
+    F->>W: open WhatsApp (visitor presses send)
+    F->>F: "Press send in WhatsApp to finish"
 ```
 
 ---
@@ -215,13 +205,13 @@ flowchart TD
     MAIN --> PAGECONTENT
 
     subgraph PAGECONTENT["Page content examples"]
-        HOME2["Home: Hero · RegionCard · TripCard · reviews"]
+        HOME2["Home: Hero · RegionCard · TripCard"]
         LIST2["/trips: TripBrowser → sidebar filters + TripCard grid"]
-        DETAIL2["/trips/[slug]: TripGallery · ItineraryTimeline<br/>ReviewSection · BookingCta · related TripCard"]
+        DETAIL2["/trips/[slug]: TripGallery · ItineraryTimeline<br/>BookingCta · related TripCard"]
         BOOK2["/booking/[tripId]: StepIndicator · TripSummary · BookingFlow"]
     end
 
-    LIST2 -.->|"useClient islands"| CB["TripBrowser · BookingFlow · BookingCta<br/>ReviewSection · Navbar · ThemeToggle<br/>ContactForm · Modal · FadeIn/Stagger/Parallax"]
+    LIST2 -.->|"useClient islands"| CB["TripBrowser · BookingFlow · BookingCta<br/>Navbar · ThemeToggle<br/>ContactForm · Modal · FadeIn/Stagger/Parallax"]
     DETAIL2 -.-> CB
     BOOK2 -.-> CB
 ```
@@ -282,7 +272,7 @@ flowchart TD
     end
 
     subgraph SEOSEO["SEO / Security"]
-        JL["lib/seo.ts JSON-LD<br/>WebSite · TravelAgency · TouristTrip · Review · Breadcrumb"]
+        JL["lib/seo.ts JSON-LD<br/>WebSite · TravelAgency · TouristTrip · Breadcrumb"]
         META["generateMetadata · sitemap · robots<br/>/booking noindex · dynamic OG images"]
         HEAD["next.config.ts headers<br/>nosniff · X-Frame-Options DENY · Referrer-Policy"]
     end

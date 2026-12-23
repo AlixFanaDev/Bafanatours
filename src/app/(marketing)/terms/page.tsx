@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
 };
 
-const UPDATED = "8 October 2026";
+const UPDATED = "23 December 2026";
 
 const SECTIONS: LegalSection[] = [
   {
@@ -100,10 +100,9 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "reviews",
-    title: "Reviews and content you send",
+    title: "Content you send",
     paragraphs: [
-      "Only travellers who booked through us can leave a review, and we check each one against our booking records — that's why reviews say “verified”.",
-      "You keep ownership of anything you send us. You grant us a licence to display it on the site and in our marketing, and we'll credit you by first name and country as shown on the review cards.",
+      "You keep ownership of anything you send us. You grant us a licence to display it on the site and in our marketing, and we'll credit you by first name and country.",
       "Don't send content that is unlawful, defamatory, infringing, advertising for someone else, or simply abusive — we may edit or remove it.",
     ],
   },

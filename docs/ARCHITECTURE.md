@@ -99,7 +99,7 @@ flowchart TD
     subgraph LIB["src/lib"]
         API["api.ts<br/>apiFetch · ApiError · filterTrips · sortTrips · toListItem"]
         TRIPS["trips.ts (server-only)<br/>getTrips getTrip getTripSlugs getFeaturedTrips"]
-        BOOK["booking.ts<br/>createBooking → POST /bookings"]
+        BOOK["enquiry.ts<br/>enquiryLinks → WhatsApp / email"]
         SEO["seo.ts<br/>JSON-LD builders"]
         UTILS["utils.ts<br/>cn() formatDate formatDeparture pluralize todayISO"]
         MOCKD["mock/trips.ts<br/>MOCK_TRIPS (749 lines)"]
@@ -113,7 +113,7 @@ flowchart TD
 
     subgraph CFG["src/config + src/types"]
         SITE["site.ts · regions.ts"]
-        TYPES["trip.ts · user.ts · booking.ts"]
+        TYPES["trip.ts"]
     end
 
     APP --> COMP
@@ -302,7 +302,7 @@ bafanatours/
 │   ├── hooks/     useTheme · useMounted · useDebounce
 │   ├── lib/       api · trips · booking · seo · utils · mock/trips
 │   ├── styles/    globals.css (Tailwind v4 tokens)
-│   └── types/     trip.ts · user.ts · booking.ts
+│   └── types/     trip.ts
 ├── docs/ARCHITECTURE.md   ← this file
 ├── bafanatours full content.md   ← archived site copy (content source)
 ├── next.config.ts · tsconfig.json · postcss.config.mjs · eslint.config.mjs

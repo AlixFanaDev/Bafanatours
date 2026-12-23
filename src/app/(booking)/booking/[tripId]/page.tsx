@@ -55,7 +55,6 @@ export default async function BookingPage({ params, searchParams }: PageProps) {
           id: trip.id,
           slug: trip.slug,
           title: trip.title,
-          departures: trip.departures,
           maxGroupSize: trip.maxGroupSize,
         }}
         initialDate={query.date ?? null}

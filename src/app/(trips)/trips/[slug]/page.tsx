@@ -10,7 +10,7 @@ import { TripCard } from "@/components/trips/TripCard";
 import { regionLabel } from "@/config/regions";
 import { breadcrumbJsonLd, touristTripJsonLd, tripKeywords } from "@/lib/seo";
 import { getTrip, getTrips } from "@/lib/trips";
-import { formatDeparture, pluralize, todayISO } from "@/lib/utils";
+import { pluralize } from "@/lib/utils";
 
 export const revalidate = 3600;
 
@@ -77,8 +77,6 @@ export default async function TripDetailPage({ params }: PageProps) {
   if (!trip) notFound();
 
   const allTrips = await getTrips();
-  const today = todayISO();
-  const departures = trip.departures.filter((departure) => departure.date >= today);
   const related = allTrips
     .filter((t) => t.region === trip.region && t.id !== trip.id)
     .slice(0, 3);
@@ -258,36 +256,6 @@ export default async function TripDetailPage({ params }: PageProps) {
                   </ul>
                 </div>
               </div>
-
-              {departures.length > 0 && (
-                <div className="mt-6 rounded-2xl border border-border bg-surface p-5">
-                  <p className="text-xs font-semibold tracking-[0.14em] text-subtle uppercase">
-                    Upcoming departures
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {departures.map((departure) => (
-                      <span
-                        key={departure.date}
-                        className={
-                          "rounded-full border px-3 py-1.5 text-xs font-medium " +
-                          (departure.spotsLeft === 0
-                            ? "border-border text-subtle line-through"
-                            : departure.spotsLeft <= 3
-                              ? "border-danger/40 bg-danger-soft text-danger"
-                              : "border-border text-text")
-                        }
-                      >
-                        {formatDeparture(departure.date)}
-                        {departure.spotsLeft === 0
-                          ? " · full"
-                          : departure.spotsLeft <= 3
-                            ? ` · ${departure.spotsLeft} left`
-                            : ""}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
             </section>
 
             {/* related */}

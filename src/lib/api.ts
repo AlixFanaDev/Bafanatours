@@ -62,9 +62,6 @@ export async function apiFetch<T>(path: string, init: FetchInit = {}): Promise<T
 /* ------------------------------------------------------------------ */
 
 export function toListItem(trip: Trip): TripListItem {
-  const next = trip.departures.find(
-    (d) => new Date(d.date) >= new Date(new Date().toDateString()),
-  );
   return {
     id: trip.id,
     slug: trip.slug,
@@ -77,7 +74,6 @@ export function toListItem(trip: Trip): TripListItem {
     images: trip.images,
     tags: trip.tags,
     difficulty: trip.difficulty,
-    nextDeparture: next?.date,
   };
 }
 

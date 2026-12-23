@@ -14,11 +14,6 @@ export interface ItineraryDay {
   overnight: string;
 }
 
-export interface DepartureDate {
-  date: string; // ISO yyyy-mm-dd
-  spotsLeft: number;
-}
-
 export interface Trip {
   id: string;
   slug: string;
@@ -36,7 +31,6 @@ export interface Trip {
   featuredRank: number;
   images: TripImage[];
   tags: string[];
-  departures: DepartureDate[];
   difficulty: "easy" | "moderate" | "challenging";
   createdAt: string;
 }
@@ -54,7 +48,6 @@ export interface TripListItem {
   images: TripImage[];
   tags: string[];
   difficulty: Trip["difficulty"];
-  nextDeparture?: string;
 }
 
 export interface PaginatedTrips {

@@ -2,18 +2,17 @@
 
 import { useMemo, useState } from "react";
 import { Button, Badge, CheckIcon } from "@/components/ui";
-import { RatingStars } from "@/components/trips/RatingStars";
 import { departureFor, maxBookablePax } from "@/lib/booking";
 import { pluralize, todayISO } from "@/lib/utils";
 import type { Trip } from "@/types/trip";
 
 interface BookingCtaProps {
-  trip: Pick<Trip, "id" | "departures" | "maxGroupSize" | "rating" | "reviewCount">;
+  trip: Pick<Trip, "id" | "departures" | "maxGroupSize">;
 }
 
 const TRUST_NOTES = [
   "Free cancellation up to 7 days before",
-  "Instant confirmation by email",
+  "Written confirmation by email or WhatsApp",
   "Balance settled on arrival",
 ];
 
@@ -38,10 +37,7 @@ export function BookingCta({ trip }: BookingCtaProps) {
 
   return (
     <div className="rounded-2xl border border-border bg-surface p-5 shadow-[0_30px_60px_-40px_rgb(0_0_0/0.9)] sm:p-6">
-      <div className="flex items-end justify-between gap-3">
-        <p className="text-xs tracking-wide text-subtle uppercase">Reserve your place</p>
-        <RatingStars rating={trip.rating} reviewCount={trip.reviewCount} />
-      </div>
+      <p className="text-xs tracking-wide text-subtle uppercase">Request your place</p>
 
       <div className="mt-5 space-y-4">
         <label className="block">

@@ -5,16 +5,13 @@ import { ArrowIcon, Container, SearchIcon } from "@/components/ui";
 import { FadeIn, Parallax, Stagger, StaggerItem } from "@/components/animations";
 import { TripCard } from "@/components/trips/TripCard";
 import { RegionCard } from "@/components/trips/RegionCard";
-import { RatingStars } from "@/components/trips/RatingStars";
 import { DURATION_BUCKETS, REGIONS, tripsInRegion, unsplash } from "@/config/regions";
 import { siteConfig, siteStats } from "@/config/site";
 import { getFeaturedTrips, getTrips } from "@/lib/trips";
-import { MOCK_REVIEWS } from "@/lib/mock/trips";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} — ${siteConfig.tagline}`,
   description: siteConfig.description,
   alternates: { canonical: "/" },
 };
@@ -40,7 +37,8 @@ function Hero() {
             src={unsplash("photo-1489573280374-2e193c63726c", 2400, 75)}
             alt="Sunset over the Erg Chebbi dunes of the Moroccan Sahara"
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="100vw"
             quality={75}
             className="object-cover"
@@ -51,119 +49,107 @@ function Hero() {
       </div>
 
       <Container className="pt-20 pb-16 sm:pt-28 sm:pb-24 lg:pt-36 lg:pb-32">
-        <FadeIn y={30} duration={0.7}>
-          <p className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-xs font-medium tracking-wide text-muted glass">
-            <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
-            Organized adventure trips around Morocco · family agency from Merzouga
-          </p>
-        </FadeIn>
+        <p className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-xs font-medium tracking-wide text-muted glass">
+          <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
+          Organized adventure trips around Morocco · family agency from Merzouga
+        </p>
 
-        <FadeIn delay={0.1} y={30} duration={0.7}>
-          <h1 className="mt-6 max-w-4xl font-display text-4xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">
-            Do you and your family need a <span className="text-gradient">vacation?</span>
-          </h1>
-        </FadeIn>
+        <h1 className="mt-6 max-w-4xl font-display text-4xl leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">
+          Do you and your family need a <span className="text-gradient">vacation?</span>
+        </h1>
 
-        <FadeIn delay={0.2} y={24}>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Would you like a trip to Morocco, through the dunes of Merzouga? We do
-            responsible tourism — on your first trip we will give you a 20% discount.
-          </p>
-        </FadeIn>
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          Would you like a trip to Morocco, through the dunes of Merzouga? We do
+          responsible tourism — on your first trip we will give you a 20% discount.
+        </p>
 
-        <FadeIn delay={0.3} y={24}>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-cta px-7 text-sm font-medium text-cta-fg shadow-[0_16px_40px_-16px_var(--cta)] transition-all hover:bg-cta-hover active:scale-[0.98]"
-            >
-              Contact now
-              <ArrowIcon className="size-4" />
-            </Link>
-            <a
-              href={`https://wa.me/${siteConfig.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-border-strong px-7 text-sm font-medium text-text transition-colors hover:border-accent-ink hover:text-accent-ink"
-            >
-              Message us on WhatsApp
-            </a>
-          </div>
-        </FadeIn>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            href="/contact"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-cta px-7 text-sm font-medium text-cta-fg shadow-[0_16px_40px_-16px_var(--cta)] transition-all hover:bg-cta-hover active:scale-[0.98]"
+          >
+            Contact now
+            <ArrowIcon className="size-4" />
+          </Link>
+          <a
+            href={`https://wa.me/${siteConfig.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-12 items-center justify-center rounded-full border border-border-strong px-7 text-sm font-medium text-text transition-colors hover:border-accent-ink hover:text-accent-ink"
+          >
+            Message us on WhatsApp
+          </a>
+        </div>
 
         {/* quick search — plain GET, works without JS */}
-        <FadeIn delay={0.42} y={28}>
-          <form
-            action="/trips"
-            method="get"
-            className="mt-10 flex max-w-3xl flex-col gap-2 rounded-2xl border border-border p-2.5 glass sm:flex-row sm:items-center sm:gap-3"
+        <form
+          action="/trips"
+          method="get"
+          className="mt-10 flex max-w-3xl flex-col gap-2 rounded-2xl border border-border p-2.5 glass sm:flex-row sm:items-center sm:gap-3"
+        >
+          <label className="sr-only" htmlFor="hero-region">
+            Destination
+          </label>
+          <select
+            id="hero-region"
+            name="region"
+            defaultValue=""
+            className="h-11 w-full rounded-xl border border-transparent bg-surface-2 px-4 text-sm text-text focus:border-accent-ink focus:outline-none sm:w-auto sm:min-w-[10rem]"
           >
-            <label className="sr-only" htmlFor="hero-region">
-              Destination
-            </label>
-            <select
-              id="hero-region"
-              name="region"
-              defaultValue=""
-              className="h-11 w-full rounded-xl border border-transparent bg-surface-2 px-4 text-sm text-text focus:border-accent-ink focus:outline-none sm:w-auto sm:min-w-[10rem]"
-            >
-              <option value="">Anywhere in Morocco</option>
-              {REGIONS.map((region) => (
-                <option key={region.slug} value={region.slug}>
-                  {region.name}
-                </option>
-              ))}
-            </select>
-
-            <label className="sr-only" htmlFor="hero-duration">
-              Duration
-            </label>
-            <select
-              id="hero-duration"
-              name="duration"
-              defaultValue=""
-              className="h-11 w-full rounded-xl border border-transparent bg-surface-2 px-4 text-sm text-text focus:border-accent-ink focus:outline-none sm:w-auto"
-            >
-              <option value="">Any length</option>
-              {DURATION_BUCKETS.map((bucket) => (
-                <option key={bucket.slug} value={bucket.slug}>
-                  {bucket.label}
-                </option>
-              ))}
-            </select>
-
-            <div
-              className="hidden w-px self-stretch bg-border sm:block"
-              aria-hidden="true"
-            />
-
-            <button
-              type="submit"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-sm font-medium text-white transition-colors hover:bg-accent-hover sm:ml-auto"
-            >
-              <SearchIcon className="size-4" />
-              Search
-            </button>
-          </form>
-        </FadeIn>
-
-        <FadeIn delay={0.55} y={20}>
-          <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
-            {HERO_STATS.map((stat) => (
-              <div key={stat.label}>
-                <dt className="sr-only">{stat.label}</dt>
-                <dd>
-                  <span className="block font-display text-3xl font-semibold text-gold">
-                    {stat.value}
-                  </span>
-                  <span className="mt-1 text-xs tracking-wide text-subtle uppercase">
-                    {stat.label}
-                  </span>
-                </dd>
-              </div>
+            <option value="">Anywhere in Morocco</option>
+            {REGIONS.map((region) => (
+              <option key={region.slug} value={region.slug}>
+                {region.name}
+              </option>
             ))}
-          </dl>
-        </FadeIn>
+          </select>
+
+          <label className="sr-only" htmlFor="hero-duration">
+            Duration
+          </label>
+          <select
+            id="hero-duration"
+            name="duration"
+            defaultValue=""
+            className="h-11 w-full rounded-xl border border-transparent bg-surface-2 px-4 text-sm text-text focus:border-accent-ink focus:outline-none sm:w-auto"
+          >
+            <option value="">Any length</option>
+            {DURATION_BUCKETS.map((bucket) => (
+              <option key={bucket.slug} value={bucket.slug}>
+                {bucket.label}
+              </option>
+            ))}
+          </select>
+
+          <div
+            className="hidden w-px self-stretch bg-border sm:block"
+            aria-hidden="true"
+          />
+
+          <button
+            type="submit"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-6 text-sm font-medium text-white transition-colors hover:bg-accent-hover sm:ml-auto"
+          >
+            <SearchIcon className="size-4" />
+            Search
+          </button>
+        </form>
+
+        <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+          {HERO_STATS.map((stat) => (
+            <div key={stat.label}>
+              <dt className="sr-only">{stat.label}</dt>
+              <dd>
+                <span className="block font-display text-3xl font-semibold text-gold">
+                  {stat.value}
+                </span>
+                <span className="mt-1 text-xs tracking-wide text-subtle uppercase">
+                  {stat.label}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </section>
   );
@@ -217,7 +203,6 @@ const BLOG_TEASERS = [
 
 export default async function HomePage() {
   const [featured, allTrips] = await Promise.all([getFeaturedTrips(3), getTrips()]);
-  const reviews = MOCK_REVIEWS.slice(0, 3);
 
   return (
     <>
@@ -291,6 +276,7 @@ export default async function HomePage() {
                 <RegionCard
                   region={region}
                   tripCount={tripsInRegion(allTrips, region.slug)}
+                  sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 45vw"
                 />
               </StaggerItem>
             ))}
@@ -322,9 +308,9 @@ export default async function HomePage() {
           </div>
 
           <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((trip, index) => (
+            {featured.map((trip) => (
               <StaggerItem key={trip.id}>
-                <TripCard trip={trip} priority={index === 0} />
+                <TripCard trip={trip} />
               </StaggerItem>
             ))}
           </Stagger>
@@ -349,12 +335,11 @@ export default async function HomePage() {
               </FadeIn>
               <FadeIn y={40} delay={0.18}>
                 <div className="absolute -right-4 -bottom-8 w-56 rounded-2xl border border-border bg-surface p-5 shadow-2xl">
-                  <RatingStars rating={4.9} reviewCount={83} size="md" />
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                  <p className="text-sm leading-relaxed text-muted">
                     “La alegría y entusiasmo tanto de Mustapha como de Mahjoub hacen de tu
                     viaje un viaje increíble.”
                   </p>
-                  <p className="mt-3 text-xs text-subtle">— Comment on our blog, Spain</p>
+                  <p className="mt-3 text-xs text-subtle">— Comment on our blog</p>
                 </div>
               </FadeIn>
             </div>
@@ -456,36 +441,26 @@ export default async function HomePage() {
         <Container>
           <FadeIn className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold tracking-[0.18em] text-accent-ink uppercase">
-              Traveler reviews
+              From a traveler
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
               Notes from the road
             </h2>
           </FadeIn>
 
-          <Stagger className="mt-12 grid gap-5 md:grid-cols-3">
-            {reviews.map((review) => (
-              <StaggerItem key={review.id}>
-                <figure className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6">
-                  <RatingStars rating={review.rating} size="md" />
-                  <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-muted">
-                    “{review.comment}”
-                  </blockquote>
-                  <figcaption className="mt-5 flex items-center gap-3 border-t border-border pt-4">
-                    <span className="grid size-9 place-items-center rounded-full bg-accent-soft font-display text-sm font-semibold text-accent-ink">
-                      {review.authorName.charAt(0)}
-                    </span>
-                    <span>
-                      <span className="block text-sm font-medium">
-                        {review.authorName}
-                      </span>
-                      <span className="block text-xs text-subtle">{review.country}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <FadeIn delay={0.1}>
+            <figure className="mx-auto mt-10 max-w-2xl rounded-2xl border border-border bg-surface p-6 sm:p-8">
+              <blockquote lang="es" className="leading-relaxed text-muted">
+                “Hermosa experiencia en Marruecos!! Los paisajes son increíbles, cada
+                lugar tiene su magia única e inigualable. El trato amoroso, la alegría y
+                entusiasmo tanto de Mustapha como de Mahjoub hacen de tu viaje un viaje
+                increíble.”
+              </blockquote>
+              <figcaption className="mt-5 border-t border-border pt-4 text-sm text-subtle">
+                A traveler on our blog
+              </figcaption>
+            </figure>
+          </FadeIn>
         </Container>
       </section>
 

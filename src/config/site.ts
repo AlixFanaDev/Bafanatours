@@ -1,11 +1,21 @@
 export type Theme = "dark" | "light";
 
+/**
+ * Public origin for canonicals, the sitemap and social images (server-only use).
+ * Vercel provides the production domain, so a deploy never falls back to localhost.
+ */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const siteConfig = {
   name: "Bafanatours",
   tagline: "Organized Adventure Trips Around Morocco",
   description:
     "A family-run travel agency from the Ait Hammi family in Ksar Khamlia, Merzouga — desert tours from Marrakech, Fes and Casablanca, responsible tourism and authentic Berber and Gnawa experiences.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: siteUrl,
   locale: "en_GB",
   localeCode: "en-GB",
   email: "info@bafanatours.com",
@@ -54,7 +64,7 @@ export const siteConfig = {
  * Sourced from the agency's own accommodation listing and language offering.
  */
 export const siteStats = {
-  rating: { value: "8.2", label: "camp rating · 83 reviews" },
+  rating: { value: "8.2/10", label: "camp rating · 83 reviews" },
   discount: { value: "20%", label: "first-trip discount" },
   languages: { value: "6", label: "languages spoken" },
   tents: { value: "30", label: "luxury desert tents" },

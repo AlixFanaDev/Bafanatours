@@ -22,7 +22,7 @@
 
   --text: #1b1714;
   --text-muted: #6a6259;
-  --text-subtle: #8d857a;
+  --text-subtle: #6f675d;
 
   --accent: #a64a28; /* terracotta — text, icons, borders */
   --accent-solid: #b4552f; /* filled surfaces (white text on top) */
@@ -62,7 +62,7 @@
 
   --text: #f4f0ea;
   --text-muted: #a5a1ab;
-  --text-subtle: #75717e;
+  --text-subtle: #8b8794;
 
   --accent: #d2764e; /* warm terracotta on charcoal */
   --accent-solid: #b4552f;

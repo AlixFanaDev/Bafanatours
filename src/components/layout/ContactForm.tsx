@@ -1,41 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Input, Select, Textarea, CheckIconLarge } from "@/components/ui";
+import { Button, Input, Select, Textarea } from "@/components/ui";
+import { enquiryLinks, type EnquiryLinks } from "@/lib/enquiry";
 
-/** Contact form — validates locally and shows an inline success state. */
+/** Contact form — hands the message to WhatsApp (or email), pre-filled. */
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const [links, setLinks] = useState<EnquiryLinks | null>(null);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitting(true);
-    // Wire to POST /api/v1/messages when the contact endpoint lands (phase 3).
-    setTimeout(() => {
-      setSubmitting(false);
-      setSent(true);
-    }, 600);
-  };
+    const data = new FormData(event.currentTarget);
+    const field = (name: string) => String(data.get(name) ?? "").trim();
+    const phone = field("phone");
 
-  if (sent) {
-    return (
-      <div className="flex flex-col items-start gap-4 rounded-2xl border border-success/30 bg-success-soft p-6">
-        <span className="grid size-11 place-items-center rounded-full bg-success text-white">
-          <CheckIconLarge className="size-6" />
-        </span>
-        <div>
-          <h2 className="font-display text-lg font-semibold">Message on its way</h2>
-          <p className="mt-1 text-sm text-muted">
-            A guide from the family replies within one working day — usually much sooner.
-          </p>
-        </div>
-        <Button variant="outline" size="sm" onClick={() => setSent(false)}>
-          Send another
-        </Button>
-      </div>
-    );
-  }
+    const next = enquiryLinks(`Website enquiry: ${field("topic")}`, [
+      `Name: ${field("name")}`,
+      `Email: ${field("email")}`,
+      phone && `Phone: ${phone}`,
+      `Message: ${field("message")}`,
+    ]);
+    setLinks(next);
+    window.open(next.whatsapp, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <form
@@ -68,11 +55,11 @@ export function ContactForm() {
           placeholder="+33 6 …"
           autoComplete="tel"
         />
-        <Select label="I'm interested in" name="topic" defaultValue="trip">
-          <option value="trip">A specific trip</option>
-          <option value="custom">A custom / private itinerary</option>
-          <option value="guide">Becoming a guide with us</option>
-          <option value="other">Something else</option>
+        <Select label="I'm interested in" name="topic" defaultValue="A specific trip">
+          <option>A specific trip</option>
+          <option>A custom / private itinerary</option>
+          <option>Becoming a guide with us</option>
+          <option>Something else</option>
         </Select>
       </div>
 
@@ -86,10 +73,37 @@ export function ContactForm() {
       />
 
       <div className="flex items-center justify-between gap-4 border-t border-border pt-5">
-        <p className="text-xs text-subtle">We never share your details.</p>
-        <Button type="submit" variant="gold" size="md" loading={submitting}>
-          Send message
+        <p className="text-xs text-subtle">Opens WhatsApp with your message ready.</p>
+        <Button type="submit" variant="gold" size="md">
+          Continue in WhatsApp
         </Button>
+      </div>
+
+      <div role="status">
+        {links && (
+          <p className="rounded-xl border border-border bg-surface-2 p-4 text-sm leading-relaxed text-muted">
+            <strong className="font-medium text-text">
+              Press send in WhatsApp to deliver your message.
+            </strong>{" "}
+            Didn&apos;t open?{" "}
+            <a
+              href={links.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent-ink underline underline-offset-4"
+            >
+              Open WhatsApp
+            </a>{" "}
+            or{" "}
+            <a
+              href={links.email}
+              className="text-accent-ink underline underline-offset-4"
+            >
+              send it by email
+            </a>
+            .
+          </p>
+        )}
       </div>
     </form>
   );

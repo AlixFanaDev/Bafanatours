@@ -1,9 +1,8 @@
 import "server-only";
 
 import { ApiError, apiFetch, filterTrips, toListItem } from "@/lib/api";
-import { MOCK_REVIEWS, MOCK_TRIPS } from "@/lib/mock/trips";
+import { MOCK_TRIPS } from "@/lib/mock/trips";
 import type { PaginatedTrips, Trip, TripFilters, TripListItem } from "@/types/trip";
-import type { Review } from "@/types/user";
 
 const ISR_SECONDS = 300; // ISR revalidation window for trip listings
 
@@ -65,19 +64,8 @@ export async function getTripSlugs(): Promise<string[]> {
   return trips.map((trip) => trip.slug);
 }
 
-/** Reviews for a trip, fixture-backed when the API is offline. */
-export async function getTripReviews(tripId: string): Promise<Review[]> {
-  try {
-    return await apiFetch<Review[]>(`/trips/${tripId}/reviews`, {
-      next: { revalidate: ISR_SECONDS, tags: ["reviews"] },
-    });
-  } catch {
-    return MOCK_REVIEWS.filter((review) => review.tripId === tripId);
-  }
-}
-
 /** A handful of trips for the landing page. */
 export async function getFeaturedTrips(limit = 3): Promise<TripListItem[]> {
-  const trips = await getTrips({ sort: "rating" });
+  const trips = await getTrips({ sort: "featured" });
   return trips.slice(0, limit);
 }

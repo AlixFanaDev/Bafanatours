@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!trip) return { title: "Booking" };
   return {
     title: `Book — ${trip.title}`,
-    description: `Choose a departure date and book ${trip.title} — instant confirmation.`,
+    description: `Choose a departure date and request a place on ${trip.title}.`,
     robots: { index: false, follow: true },
   };
 }
@@ -43,10 +43,10 @@ export default async function BookingPage({ params, searchParams }: PageProps) {
           Booking
         </p>
         <h1 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
-          Reserve your place
+          Request your place
         </h1>
         <p className="mt-3 text-muted">
-          Three short steps — your place is held as soon as you confirm.
+          Three short steps, then we reply with availability and the price.
         </p>
       </header>
 

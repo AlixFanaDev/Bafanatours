@@ -8,9 +8,12 @@ import type { Region } from "@/config/regions";
 export function RegionCard({
   region,
   tripCount,
+  sizes = "(min-width: 1280px) 18vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw",
 }: {
   region: Region;
   tripCount?: number;
+  /** Override when the surrounding grid is not 1/2/3/5 columns. */
+  sizes?: string;
 }) {
   return (
     <Link
@@ -21,14 +24,14 @@ export function RegionCard({
         src={region.heroImage}
         alt={region.name}
         fill
-        sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+        sizes={sizes}
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
 
       {typeof tripCount === "number" && tripCount > 0 && (
         <span className="absolute top-3 right-3 rounded-full border border-white/25 bg-black/40 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-          {pluralize(tripCount, "trip")}
+          {tripCount} {pluralize(tripCount, "trip")}
         </span>
       )}
 

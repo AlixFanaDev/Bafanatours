@@ -1,7 +1,6 @@
 import { regionLabel } from "@/config/regions";
 import { siteConfig } from "@/config/site";
 import type { Trip } from "@/types/trip";
-import type { Review } from "@/types/user";
 
 const abs = (path: string) => `${siteConfig.url}${path}`;
 
@@ -46,7 +45,7 @@ export const organizationJsonLd = () => ({
 
 /**
  * TouristTrip structured data for a trip detail page — this is what powers
- * rich results (rating, duration) in search.
+ * rich results (itinerary, provider) in search.
  */
 export const touristTripJsonLd = (trip: Trip) => ({
   "@context": "https://schema.org",
@@ -70,32 +69,7 @@ export const touristTripJsonLd = (trip: Trip) => ({
     name: siteConfig.name,
     url: siteConfig.url,
   },
-  aggregateRating:
-    trip.reviewCount > 0
-      ? {
-          "@type": "AggregateRating",
-          ratingValue: trip.rating,
-          reviewCount: trip.reviewCount,
-          bestRating: 5,
-          worstRating: 1,
-        }
-      : undefined,
   image: trip.images.map((image) => image.url),
-});
-
-export const reviewListJsonLd = (trip: Trip, reviews: Review[]) => ({
-  "@context": "https://schema.org",
-  "@type": "Review",
-  itemReviewed: {
-    "@type": "TouristTrip",
-    name: trip.title,
-    url: abs(`/trips/${trip.slug}`),
-  },
-  reviewBody: reviews[0]?.comment,
-  reviewRating: reviews[0]
-    ? { "@type": "Rating", ratingValue: reviews[0].rating, bestRating: 5, worstRating: 1 }
-    : undefined,
-  author: reviews[0] ? { "@type": "Person", name: reviews[0].authorName } : undefined,
 });
 
 export const breadcrumbJsonLd = (items: { name: string; path: string }[]) => ({

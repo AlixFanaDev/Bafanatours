@@ -6,17 +6,11 @@ import { FadeIn, Stagger, StaggerItem } from "@/components/animations";
 import { TripGallery } from "@/components/trips/TripGallery";
 import { ItineraryTimeline } from "@/components/trips/ItineraryTimeline";
 import { BookingCta } from "@/components/trips/BookingCta";
-import { ReviewSection } from "@/components/trips/ReviewSection";
 import { TripCard } from "@/components/trips/TripCard";
 import { regionLabel } from "@/config/regions";
-import {
-  breadcrumbJsonLd,
-  reviewListJsonLd,
-  touristTripJsonLd,
-  tripKeywords,
-} from "@/lib/seo";
-import { getTrip, getTripReviews, getTrips } from "@/lib/trips";
-import { formatDeparture, pluralize } from "@/lib/utils";
+import { breadcrumbJsonLd, touristTripJsonLd, tripKeywords } from "@/lib/seo";
+import { getTrip, getTrips } from "@/lib/trips";
+import { formatDeparture, pluralize, todayISO } from "@/lib/utils";
 
 export const revalidate = 3600;
 
@@ -68,7 +62,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 const FACTS = (trip: NonNullable<Awaited<ReturnType<typeof getTrip>>>) => [
-  { label: "Duration", value: `${trip.durationDays} days` },
+  {
+    label: "Duration",
+    value: `${trip.durationDays} ${pluralize(trip.durationDays, "day")}`,
+  },
   { label: "Group size", value: `max ${trip.maxGroupSize}` },
   { label: "Pace", value: trip.difficulty },
   { label: "Languages", value: "ES · FR · EN · AR · BER" },
@@ -79,7 +76,9 @@ export default async function TripDetailPage({ params }: PageProps) {
   const trip = await getTrip(slug);
   if (!trip) notFound();
 
-  const [reviews, allTrips] = await Promise.all([getTripReviews(trip.id), getTrips()]);
+  const allTrips = await getTrips();
+  const today = todayISO();
+  const departures = trip.departures.filter((departure) => departure.date >= today);
   const related = allTrips
     .filter((t) => t.region === trip.region && t.id !== trip.id)
     .slice(0, 3);
@@ -87,7 +86,6 @@ export default async function TripDetailPage({ params }: PageProps) {
 
   const jsonLd = [
     touristTripJsonLd(trip),
-    ...(reviews.length > 0 ? [reviewListJsonLd(trip, reviews)] : []),
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
       { name: "Trips", path: "/trips" },
@@ -138,7 +136,9 @@ export default async function TripDetailPage({ params }: PageProps) {
         <FadeIn className="mt-5">
           <div className="flex flex-wrap gap-2">
             <Badge tone="accent">{regionLabel(trip.region)}</Badge>
-            <Badge tone="neutral">{trip.durationDays} days</Badge>
+            <Badge tone="neutral">
+              {trip.durationDays} {pluralize(trip.durationDays, "day")}
+            </Badge>
             <Badge
               tone={
                 trip.difficulty === "challenging"
@@ -210,7 +210,9 @@ export default async function TripDetailPage({ params }: PageProps) {
                 >
                   Day-by-day itinerary
                 </h2>
-                <span className="text-sm text-subtle">{trip.durationDays} days</span>
+                <span className="text-sm text-subtle">
+                  {trip.durationDays} {pluralize(trip.durationDays, "day")}
+                </span>
               </div>
               <div className="mt-7">
                 <ItineraryTimeline itinerary={trip.itinerary} />
@@ -257,13 +259,13 @@ export default async function TripDetailPage({ params }: PageProps) {
                 </div>
               </div>
 
-              {trip.departures.length > 0 && (
+              {departures.length > 0 && (
                 <div className="mt-6 rounded-2xl border border-border bg-surface p-5">
                   <p className="text-xs font-semibold tracking-[0.14em] text-subtle uppercase">
                     Upcoming departures
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {trip.departures.map((departure) => (
+                    {departures.map((departure) => (
                       <span
                         key={departure.date}
                         className={
@@ -287,14 +289,6 @@ export default async function TripDetailPage({ params }: PageProps) {
                 </div>
               )}
             </section>
-
-            {/* reviews */}
-            <ReviewSection
-              reviews={reviews}
-              rating={trip.rating}
-              reviewCount={trip.reviewCount}
-              tripTitle={trip.title}
-            />
 
             {/* related */}
             {related.length > 0 && (
@@ -337,7 +331,8 @@ export default async function TripDetailPage({ params }: PageProps) {
           <div>
             <p className="text-[11px] text-subtle uppercase">Duration</p>
             <p className="font-display text-lg font-semibold">
-              {pluralize(trip.durationDays, "day")} · max {trip.maxGroupSize}
+              {trip.durationDays} {pluralize(trip.durationDays, "day")} · max{" "}
+              {trip.maxGroupSize}
             </p>
           </div>
           <a

@@ -64,6 +64,7 @@ export default function ContactPage() {
         <div>
           <FadeIn>
             <SectionHeading
+              as="h1"
               eyebrow="Contact"
               title="Write us a message or apply here"
               description="Would you like to book a tour to Morocco? Do you have a question, comment, suggestion, photo or story you would like to share with Bafanatours.com? Contact us here — fields with * are required."

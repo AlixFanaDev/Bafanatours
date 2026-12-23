@@ -10,7 +10,7 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-/** Dynamic OG image per trip (title, region, duration, rating). */
+/** Dynamic OG image per trip (title, region, duration). */
 export default async function TripOpengraphImage({ params }: Props) {
   const { slug } = await params;
   const trip = await getTrip(slug);
@@ -90,22 +90,6 @@ export default async function TripOpengraphImage({ params }: Props) {
 
       <div style={{ display: "flex", alignItems: "center", gap: 40, fontSize: 28 }}>
         <span style={{ color: "#A5A1AB" }}>{trip.durationDays} days</span>
-        <span
-          style={{
-            color: "#A5A1AB",
-            display: "flex",
-            alignItems: "center",
-            gap: 12,
-          }}
-        >
-          {/* Space Grotesk has no ★ glyph — satori would fetch a fallback font
-              (failing at render time) and print a placeholder box, so the star
-              is drawn as an SVG path instead. */}
-          <svg width={30} height={30} viewBox="0 0 24 24" fill="#E3B568">
-            <path d="M12 1.8l3.1 6.9 7.4.7-5.6 5 1.7 7.3L12 17.9 5.4 21.7l1.7-7.3-5.6-5 7.4-.7z" />
-          </svg>
-          {trip.rating.toFixed(1)} ({trip.reviewCount} reviews)
-        </span>
       </div>
     </div>,
     { ...size, fonts },

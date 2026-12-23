@@ -3,15 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Badge, Button, Input, Textarea, CheckIconLarge } from "@/components/ui";
+import { Button, Input, Textarea } from "@/components/ui";
 import { StepIndicator } from "@/components/booking/StepIndicator";
 import { TripSummary } from "@/components/booking/TripSummary";
-import {
-  createBooking,
-  departureFor,
-  maxBookablePax,
-  type BookingResult,
-} from "@/lib/booking";
+import { departureFor, maxBookablePax } from "@/lib/booking";
+import { enquiryLinks, type EnquiryLinks } from "@/lib/enquiry";
 import { formatDeparture, todayISO } from "@/lib/utils";
 import type { Trip } from "@/types/trip";
 import { useReducedMotionContext } from "@/components/animations";
@@ -47,9 +43,7 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
   const [contact, setContact] = useState({ name: "", email: "", phone: "", notes: "" });
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [terms, setTerms] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [result, setResult] = useState<BookingResult | null>(null);
+  const [links, setLinks] = useState<EnquiryLinks | null>(null);
 
   const selectedDeparture = departureFor(trip, date);
   const departureFull = selectedDeparture?.spotsLeft === 0;
@@ -74,69 +68,67 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
     return Object.keys(errors).length === 0;
   };
 
-  const submit = async () => {
-    setSubmitting(true);
-    setSubmitError(null);
-    try {
-      const booking = await createBooking({
-        tripId: trip.id,
-        departureDate: date,
-        participants: pax,
-        contact,
-      });
-      setResult(booking);
-      goTo(3);
-    } catch (error) {
-      setSubmitError(
-        error instanceof Error ? error.message : "Booking failed — please retry.",
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   const departureLabel = date ? formatDeparture(date) : undefined;
+
+  const submit = () => {
+    const next = enquiryLinks(`Booking request: ${trip.title}`, [
+      `Departure: ${departureLabel} (${date})`,
+      `Travelers: ${pax}`,
+      `Name: ${contact.name.trim()}`,
+      `Email: ${contact.email.trim()}`,
+      contact.phone.trim() && `Phone: ${contact.phone.trim()}`,
+      contact.notes.trim() && `Notes: ${contact.notes.trim()}`,
+    ]);
+    setLinks(next);
+    window.open(next.whatsapp, "_blank", "noopener,noreferrer");
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  };
 
   /* ---------------------------------------------------------------- */
 
-  if (result) {
+  if (links) {
     return (
-      <div className="mx-auto max-w-2xl rounded-3xl border border-border bg-surface p-8 text-center">
-        <span className="mx-auto grid size-16 place-items-center rounded-full bg-success-soft text-success">
-          <CheckIconLarge className="size-8" />
-        </span>
-        <h1 className="mt-6 font-display text-3xl font-semibold">You&apos;re booked</h1>
+      <div
+        role="status"
+        className="mx-auto max-w-2xl rounded-3xl border border-border bg-surface p-8 text-center"
+      >
+        <h2 className="font-display text-3xl font-semibold">
+          Press send in WhatsApp to finish
+        </h2>
         <p className="mt-3 text-muted">
-          Confirmation for <span className="font-medium text-text">{trip.title}</span> is
-          on its way to <span className="font-medium text-text">{contact.email}</span>.
+          Your request for <span className="font-medium text-text">{trip.title}</span> is
+          written and ready to send. Once we have it, we reply with availability and the
+          price. Your place is booked when we confirm in writing.
         </p>
 
-        <dl className="mt-7 grid grid-cols-2 gap-4 rounded-2xl border border-border bg-canvas/60 p-5 text-left sm:grid-cols-3">
-          <div>
-            <dt className="text-[11px] tracking-wide text-subtle uppercase">Reference</dt>
-            <dd className="mt-1 font-display font-semibold text-gold">
-              {result.reference}
-            </dd>
-          </div>
+        <dl className="mt-7 grid grid-cols-2 gap-4 rounded-2xl border border-border bg-canvas/60 p-5 text-left">
           <div>
             <dt className="text-[11px] tracking-wide text-subtle uppercase">Departure</dt>
             <dd className="mt-1 text-sm font-medium">{departureLabel}</dd>
           </div>
           <div>
             <dt className="text-[11px] tracking-wide text-subtle uppercase">Travelers</dt>
-            <dd className="mt-1 text-sm font-medium">{result.participants}</dd>
+            <dd className="mt-1 text-sm font-medium">{pax}</dd>
           </div>
         </dl>
 
-        {result.offline && (
-          <Badge tone="info" size="sm" className="mt-4">
-            Demo mode — API offline, booking simulated
-          </Badge>
-        )}
-
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button href="/trips" withArrow>
-            Browse more trips
+          <a
+            href={links.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-cta px-6 text-sm font-medium text-cta-fg transition-colors hover:bg-cta-hover"
+          >
+            Open WhatsApp again
+          </a>
+          <a
+            href={links.email}
+            className="inline-flex h-11 items-center justify-center rounded-full border border-border-strong px-6 text-sm font-medium transition-colors hover:border-accent-ink hover:text-accent-ink"
+          >
+            Send by email instead
+          </a>
+          <Button variant="ghost" onClick={() => setLinks(null)}>
+            Edit request
           </Button>
         </div>
       </div>
@@ -315,7 +307,7 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
                         if (validateDetails()) goTo(2);
                       }}
                     >
-                      Review booking
+                      Review request
                     </Button>
                   </div>
                 </section>
@@ -326,10 +318,10 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
                 <section aria-labelledby="step-review" className="space-y-6">
                   <div>
                     <h2 id="step-review" className="font-display text-2xl font-semibold">
-                      Review & confirm
+                      Review & send
                     </h2>
                     <p className="mt-1.5 text-sm text-muted">
-                      Check the details below, then confirm your place on this departure.
+                      Check the details below, then send us your request.
                     </p>
                   </div>
 
@@ -380,26 +372,12 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
                     </span>
                   </label>
 
-                  {submitError && (
-                    <p
-                      role="alert"
-                      className="rounded-xl border border-danger/40 bg-danger-soft p-3 text-sm text-danger"
-                    >
-                      {submitError}
-                    </p>
-                  )}
-
                   <div className="flex justify-between gap-3 border-t border-border pt-5">
                     <Button variant="ghost" size="md" onClick={() => goTo(1)}>
                       ← Your details
                     </Button>
-                    <Button
-                      size="md"
-                      loading={submitting}
-                      disabled={!terms}
-                      onClick={submit}
-                    >
-                      Confirm booking
+                    <Button size="md" disabled={!terms} onClick={submit}>
+                      Send request on WhatsApp
                     </Button>
                   </div>
                 </section>

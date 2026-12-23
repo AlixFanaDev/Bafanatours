@@ -17,7 +17,6 @@ import type { TripListItem, TripSort } from "@/types/trip";
 
 const SORT_OPTIONS: { value: TripSort; label: string }[] = [
   { value: "featured", label: "Featured" },
-  { value: "rating", label: "Top rated" },
   { value: "duration", label: "Shortest first" },
 ];
 
@@ -404,7 +403,7 @@ export function TripBrowser({ trips }: TripBrowserProps) {
             Clear all
           </button>
           <Button variant="gold" size="md" onClick={() => setSheetOpen(false)}>
-            Show {pluralize(results.length, "trip")}
+            Show {results.length} {pluralize(results.length, "trip")}
           </Button>
         </div>
       </Modal>

@@ -6,13 +6,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Button, Input, Textarea } from "@/components/ui";
 import { StepIndicator } from "@/components/booking/StepIndicator";
 import { TripSummary } from "@/components/booking/TripSummary";
-import { departureFor, maxBookablePax } from "@/lib/booking";
 import { enquiryLinks, type EnquiryLinks } from "@/lib/enquiry";
 import { formatDeparture, todayISO } from "@/lib/utils";
 import type { Trip } from "@/types/trip";
 import { useReducedMotionContext } from "@/components/animations";
 
-type TripLite = Pick<Trip, "id" | "slug" | "title" | "departures" | "maxGroupSize">;
+type TripLite = Pick<Trip, "id" | "slug" | "title" | "maxGroupSize">;
 
 interface BookingFlowProps {
   trip: TripLite;
@@ -38,16 +37,12 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
   const [direction, setDirection] = useState(1);
   const [date, setDate] = useState<string>(preselected);
   const [pax, setPax] = useState(() =>
-    Math.min(Math.max(1, initialPax ?? 1), maxBookablePax(trip, preselected)),
+    Math.min(Math.max(1, initialPax ?? 1), trip.maxGroupSize),
   );
   const [contact, setContact] = useState({ name: "", email: "", phone: "", notes: "" });
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [terms, setTerms] = useState(false);
   const [links, setLinks] = useState<EnquiryLinks | null>(null);
-
-  const selectedDeparture = departureFor(trip, date);
-  const departureFull = selectedDeparture?.spotsLeft === 0;
-  const maxPax = maxBookablePax(trip, date);
 
   const goTo = (next: number) => {
     setDirection(next > step ? 1 : -1);
@@ -171,25 +166,12 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
                       type="date"
                       value={date}
                       min={today}
-                      onChange={(event) => {
-                        const next = event.target.value;
-                        setDate(next);
-                        setPax((value) => Math.min(value, maxBookablePax(trip, next)));
-                      }}
+                      onChange={(event) => setDate(event.target.value)}
                       className="mt-2 block h-11 w-full max-w-56 rounded-xl border border-border bg-surface-2 px-3 text-sm text-text focus:border-accent-ink focus:outline-none"
                     />
                     <p className="mt-2 text-xs text-muted">
                       Tell us when you want to travel — we&apos;ll confirm the rest.
                     </p>
-                    {departureFull && (
-                      <p className="mt-2 flex items-center gap-1.5 text-xs text-danger">
-                        <span
-                          className="size-1.5 rounded-full bg-danger"
-                          aria-hidden="true"
-                        />
-                        This departure is full — pick another date
-                      </p>
-                    )}
                   </div>
 
                   <div>
@@ -209,8 +191,10 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
                       </span>
                       <button
                         type="button"
-                        onClick={() => setPax((value) => Math.min(maxPax, value + 1))}
-                        disabled={pax >= maxPax}
+                        onClick={() =>
+                          setPax((value) => Math.min(trip.maxGroupSize, value + 1))
+                        }
+                        disabled={pax >= trip.maxGroupSize}
                         aria-label="Add one traveler"
                         className="grid size-9 place-items-center rounded-lg text-lg text-muted transition-colors hover:bg-surface-3 hover:text-text disabled:opacity-40"
                       >
@@ -223,12 +207,7 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
                     <Button href={`/trips/${trip.slug}`} variant="ghost" size="md">
                       ← Back to trip
                     </Button>
-                    <Button
-                      size="md"
-                      withArrow
-                      disabled={!date || departureFull}
-                      onClick={() => goTo(1)}
-                    >
+                    <Button size="md" withArrow disabled={!date} onClick={() => goTo(1)}>
                       Continue
                     </Button>
                   </div>

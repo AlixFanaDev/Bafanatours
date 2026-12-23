@@ -15,7 +15,7 @@ export function formatDate(iso: string, locale = "en-GB") {
   });
 }
 
-/** "2026-04-12" -> "Sat 12 Apr" (for departure chips) */
+/** "2026-04-12" -> "Sat 12 Apr" (no year) */
 export function formatDeparture(iso: string, locale = "en-GB") {
   return new Date(iso).toLocaleDateString(locale, {
     weekday: "short",

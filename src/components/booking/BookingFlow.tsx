@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Button, Input, Textarea } from "@/components/ui";
 import { StepIndicator } from "@/components/booking/StepIndicator";
 import { TripSummary } from "@/components/booking/TripSummary";
+import { siteConfig } from "@/config/site";
 import { enquiryLinks, type EnquiryLinks } from "@/lib/enquiry";
 import { formatDeparture, todayISO } from "@/lib/utils";
 import type { Trip } from "@/types/trip";
@@ -117,10 +118,10 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
             Open WhatsApp again
           </a>
           <a
-            href={links.email}
+            href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
             className="inline-flex h-11 items-center justify-center rounded-full border border-border-strong px-6 text-sm font-medium transition-colors hover:border-accent-ink hover:text-accent-ink"
           >
-            Send by email instead
+            Call us instead
           </a>
           <Button variant="ghost" onClick={() => setLinks(null)}>
             Edit request

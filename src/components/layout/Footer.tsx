@@ -112,9 +112,6 @@ export function Footer() {
               ))}
             </ul>
             <div className="mt-5 space-y-1.5 text-sm text-muted">
-              <a href={`mailto:${siteConfig.email}`} className="block hover:text-text">
-                {siteConfig.email}
-              </a>
               <a
                 href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
                 className="block hover:text-text"

@@ -19,6 +19,7 @@
   --surface-3: #ebe3d7;
   --border: #e8e0d4;
   --border-strong: #d6caba;
+  --field-border: #8a7f70; /* form controls: at least 3:1 on every surface */
 
   --text: #1b1714;
   --text-muted: #6a6259;
@@ -59,6 +60,7 @@
   --surface-3: #26262f;
   --border: #26262e;
   --border-strong: #3a3a46;
+  --field-border: #70707f;
 
   --text: #f4f0ea;
   --text-muted: #a5a1ab;
@@ -97,6 +99,7 @@
   --color-surface-3: var(--surface-3);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-field-border: var(--field-border);
 
   --color-text: var(--text);
   --color-muted: var(--text-muted);

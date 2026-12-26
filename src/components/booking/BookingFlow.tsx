@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button, Input, Textarea } from "@/components/ui";
 import { StepIndicator } from "@/components/booking/StepIndicator";
+import { TravelerStepper } from "@/components/booking/TravelerStepper";
 import { TripSummary } from "@/components/booking/TripSummary";
 import { siteConfig } from "@/config/site";
 import { enquiryLinks, type EnquiryLinks } from "@/lib/enquiry";
@@ -26,6 +27,16 @@ const STEPS = [
   { id: "review", label: "Review" },
 ];
 
+/** Validated fields in page order; each value is the id of its control. */
+const FIELD_IDS = {
+  date: "booking-date",
+  name: "booking-name",
+  email: "booking-email",
+  phone: "booking-phone",
+  terms: "booking-terms",
+};
+type FieldErrors = Partial<Record<keyof typeof FIELD_IDS, string>>;
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps) {
@@ -41,28 +52,64 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
     Math.min(Math.max(1, initialPax ?? 1), trip.maxGroupSize),
   );
   const [contact, setContact] = useState({ name: "", email: "", phone: "", notes: "" });
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [terms, setTerms] = useState(false);
   const [links, setLinks] = useState<EnquiryLinks | null>(null);
 
+  // Each step replaces the last, so focus moves to the new heading. Without it
+  // keyboard focus is lost and screen readers are not told the step changed.
+  const focusHeading = useRef(false);
+  const headingRef = useCallback((node: HTMLHeadingElement | null) => {
+    if (node && focusHeading.current) {
+      focusHeading.current = false;
+      node.focus({ preventScroll: true });
+    }
+  }, []);
+
   const goTo = (next: number) => {
+    focusHeading.current = true;
     setDirection(next > step ? 1 : -1);
     setStep(next);
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-    }
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  const clearError = (field: keyof FieldErrors) =>
+    setFieldErrors((errors) => ({ ...errors, [field]: undefined }));
+
+  const updateContact = (field: "name" | "email" | "phone", value: string) => {
+    setContact({ ...contact, [field]: value });
+    clearError(field);
+  };
+
+  /** Shows the errors and focuses the first bad field. True when there are none. */
+  const passes = (errors: FieldErrors) => {
+    setFieldErrors(errors);
+    const fields = Object.keys(FIELD_IDS) as (keyof FieldErrors)[];
+    const firstBad = fields.find((field) => errors[field]);
+    if (firstBad) document.getElementById(FIELD_IDS[firstBad])?.focus();
+    return !firstBad;
+  };
+
+  const validateDate = () => {
+    if (!date) return passes({ date: "Pick a departure date." });
+    if (date < today) return passes({ date: "Pick today or a later date." });
+    return passes({});
   };
 
   const validateDetails = () => {
-    const errors: Record<string, string> = {};
+    const errors: FieldErrors = {};
     if (contact.name.trim().length < 2) errors.name = "Please tell us your name.";
-    if (!EMAIL_RE.test(contact.email)) errors.email = "Enter a valid email address.";
-    if (contact.phone && contact.phone.replace(/\D/g, "").length < 6) {
+    if (!EMAIL_RE.test(contact.email.trim())) {
+      errors.email = "Enter a valid email address.";
+    }
+    if (contact.phone.trim() && contact.phone.replace(/\D/g, "").length < 6) {
       errors.phone = "That phone number looks too short.";
     }
-    setFieldErrors(errors);
-    return Object.keys(errors).length === 0;
+    return passes(errors);
   };
+
+  const validateTerms = () =>
+    passes(terms ? {} : { terms: "Accept the booking terms to continue." });
 
   const departureLabel = date ? formatDeparture(date) : undefined;
 
@@ -75,20 +122,33 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
       contact.phone.trim() && `Phone: ${contact.phone.trim()}`,
       contact.notes.trim() && `Notes: ${contact.notes.trim()}`,
     ]);
+    focusHeading.current = true;
     setLinks(next);
     window.open(next.whatsapp, "_blank", "noopener,noreferrer");
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (step === 0) {
+      if (validateDate()) goTo(1);
+    } else if (step === 1) {
+      if (validateDetails()) goTo(2);
+    } else if (validateTerms()) {
+      submit();
+    }
   };
 
   /* ---------------------------------------------------------------- */
 
   if (links) {
     return (
-      <div
-        role="status"
-        className="mx-auto max-w-2xl rounded-3xl border border-border bg-surface p-8 text-center"
-      >
-        <h2 className="font-display text-3xl font-semibold">
+      <div className="mx-auto max-w-2xl rounded-3xl border border-border bg-surface p-8 text-center">
+        <h2
+          ref={headingRef}
+          tabIndex={-1}
+          className="font-display text-3xl font-semibold outline-none"
+        >
           Press send in WhatsApp to finish
         </h2>
         <p className="mt-3 text-muted">
@@ -123,7 +183,13 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
           >
             Call us instead
           </a>
-          <Button variant="ghost" onClick={() => setLinks(null)}>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              focusHeading.current = true;
+              setLinks(null);
+            }}
+          >
             Edit request
           </Button>
         </div>
@@ -147,9 +213,20 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
             >
               {/* ---------------- STEP 1 — dates & travelers ---------------- */}
               {step === 0 && (
-                <section aria-labelledby="step-dates" className="space-y-6">
+                <form
+                  noValidate
+                  aria-labelledby="step-dates"
+                  onSubmit={handleSubmit}
+                  className="space-y-6"
+                >
                   <div>
-                    <h2 id="step-dates" className="font-display text-2xl font-semibold">
+                    <h2
+                      ref={headingRef}
+                      tabIndex={-1}
+                      id="step-dates"
+                      className="font-display text-2xl font-semibold outline-none"
+                    >
+                      <span className="sr-only">Step 1 of {STEPS.length}: </span>
                       Pick your date
                     </h2>
                     <p className="mt-1.5 text-sm text-muted">
@@ -158,95 +235,81 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
                     </p>
                   </div>
 
-                  <div>
-                    <label className="text-sm font-medium" htmlFor="booking-date">
-                      Departure date
-                    </label>
-                    <input
-                      id="booking-date"
-                      type="date"
-                      value={date}
-                      min={today}
-                      onChange={(event) => setDate(event.target.value)}
-                      className="mt-2 block h-11 w-full max-w-56 rounded-xl border border-border bg-surface-2 px-3 text-sm text-text focus:border-accent-ink focus:outline-none"
-                    />
-                    <p className="mt-2 text-xs text-muted">
-                      Tell us when you want to travel — we&apos;ll confirm the rest.
-                    </p>
-                  </div>
+                  <Input
+                    id={FIELD_IDS.date}
+                    label="Departure date"
+                    type="date"
+                    value={date}
+                    min={today}
+                    onChange={(event) => {
+                      setDate(event.target.value);
+                      clearError("date");
+                    }}
+                    error={fieldErrors.date}
+                    hint="Tell us when you want to travel — we'll confirm the rest."
+                    className="max-w-56"
+                    required
+                  />
 
-                  <div>
-                    <span className="text-sm font-medium">Travelers</span>
-                    <div className="mt-2 flex max-w-56 items-center justify-between rounded-xl border border-border bg-surface-2 px-3">
-                      <button
-                        type="button"
-                        onClick={() => setPax((value) => Math.max(1, value - 1))}
-                        disabled={pax <= 1}
-                        aria-label="Remove one traveler"
-                        className="grid size-9 place-items-center rounded-lg text-lg text-muted transition-colors hover:bg-surface-3 hover:text-text disabled:opacity-40"
-                      >
-                        −
-                      </button>
-                      <span className="text-sm font-medium" aria-live="polite">
-                        {pax}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setPax((value) => Math.min(trip.maxGroupSize, value + 1))
-                        }
-                        disabled={pax >= trip.maxGroupSize}
-                        aria-label="Add one traveler"
-                        className="grid size-9 place-items-center rounded-lg text-lg text-muted transition-colors hover:bg-surface-3 hover:text-text disabled:opacity-40"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
+                  <TravelerStepper
+                    value={pax}
+                    max={trip.maxGroupSize}
+                    onChange={setPax}
+                    className="max-w-56"
+                  />
 
                   <div className="flex justify-between gap-3 border-t border-border pt-5">
                     <Button href={`/trips/${trip.slug}`} variant="ghost" size="md">
                       ← Back to trip
                     </Button>
-                    <Button size="md" withArrow disabled={!date} onClick={() => goTo(1)}>
+                    <Button type="submit" size="md" withArrow>
                       Continue
                     </Button>
                   </div>
-                </section>
+                </form>
               )}
 
               {/* ---------------- STEP 2 — contact details ---------------- */}
               {step === 1 && (
-                <section aria-labelledby="step-details" className="space-y-6">
+                <form
+                  noValidate
+                  aria-labelledby="step-details"
+                  onSubmit={handleSubmit}
+                  className="space-y-6"
+                >
                   <div>
-                    <h2 id="step-details" className="font-display text-2xl font-semibold">
+                    <h2
+                      ref={headingRef}
+                      tabIndex={-1}
+                      id="step-details"
+                      className="font-display text-2xl font-semibold outline-none"
+                    >
+                      <span className="sr-only">Step 2 of {STEPS.length}: </span>
                       Who&apos;s traveling?
                     </h2>
                     <p className="mt-1.5 text-sm text-muted">
                       We use this to confirm the booking and reach you the day before
-                      departure.
+                      departure. Fields marked * are required.
                     </p>
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Input
+                      id={FIELD_IDS.name}
                       label="Full name"
                       value={contact.name}
-                      onChange={(event) =>
-                        setContact({ ...contact, name: event.target.value })
-                      }
+                      onChange={(event) => updateContact("name", event.target.value)}
                       error={fieldErrors.name}
                       placeholder="Claire Moreau"
                       autoComplete="name"
                       required
                     />
                     <Input
+                      id={FIELD_IDS.email}
                       label="Email"
                       type="email"
                       value={contact.email}
-                      onChange={(event) =>
-                        setContact({ ...contact, email: event.target.value })
-                      }
+                      onChange={(event) => updateContact("email", event.target.value)}
                       error={fieldErrors.email}
                       placeholder="you@example.com"
                       autoComplete="email"
@@ -255,11 +318,11 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
                   </div>
 
                   <Input
+                    id={FIELD_IDS.phone}
                     label="Phone / WhatsApp"
+                    type="tel"
                     value={contact.phone}
-                    onChange={(event) =>
-                      setContact({ ...contact, phone: event.target.value })
-                    }
+                    onChange={(event) => updateContact("phone", event.target.value)}
                     error={fieldErrors.phone}
                     placeholder="+33 6 12 34 56 78"
                     autoComplete="tel"
@@ -280,24 +343,29 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
                     <Button variant="ghost" size="md" onClick={() => goTo(0)}>
                       ← Dates
                     </Button>
-                    <Button
-                      size="md"
-                      withArrow
-                      onClick={() => {
-                        if (validateDetails()) goTo(2);
-                      }}
-                    >
+                    <Button type="submit" size="md" withArrow>
                       Review request
                     </Button>
                   </div>
-                </section>
+                </form>
               )}
 
               {/* ---------------- STEP 3 — review & confirm ---------------- */}
               {step === 2 && (
-                <section aria-labelledby="step-review" className="space-y-6">
+                <form
+                  noValidate
+                  aria-labelledby="step-review"
+                  onSubmit={handleSubmit}
+                  className="space-y-6"
+                >
                   <div>
-                    <h2 id="step-review" className="font-display text-2xl font-semibold">
+                    <h2
+                      ref={headingRef}
+                      tabIndex={-1}
+                      id="step-review"
+                      className="font-display text-2xl font-semibold outline-none"
+                    >
+                      <span className="sr-only">Step 3 of {STEPS.length}: </span>
                       Review & send
                     </h2>
                     <p className="mt-1.5 text-sm text-muted">
@@ -339,28 +407,48 @@ export function BookingFlow({ trip, initialDate, initialPax }: BookingFlowProps)
                     </dl>
                   </div>
 
-                  <label className="flex cursor-pointer items-start gap-3 text-sm text-muted">
-                    <input
-                      type="checkbox"
-                      checked={terms}
-                      onChange={(event) => setTerms(event.target.checked)}
-                      className="mt-0.5 size-4 accent-[var(--accent-solid)]"
-                    />
-                    <span>
-                      I accept the booking terms — free cancellation up to 7 days before
-                      departure, and the traveler responsible for the group is over 18.
-                    </span>
-                  </label>
+                  <div>
+                    <label className="flex cursor-pointer items-start gap-3 text-sm text-muted">
+                      <input
+                        id={FIELD_IDS.terms}
+                        type="checkbox"
+                        checked={terms}
+                        onChange={(event) => {
+                          setTerms(event.target.checked);
+                          clearError("terms");
+                        }}
+                        required
+                        aria-invalid={fieldErrors.terms ? true : undefined}
+                        aria-describedby={
+                          fieldErrors.terms ? `${FIELD_IDS.terms}-error` : undefined
+                        }
+                        className="mt-0.5 size-4 accent-[var(--accent-solid)]"
+                      />
+                      <span>
+                        I accept the booking terms — free cancellation up to 7 days before
+                        departure, and the traveler responsible for the group is over 18.
+                      </span>
+                    </label>
+                    {fieldErrors.terms && (
+                      <p
+                        id={`${FIELD_IDS.terms}-error`}
+                        role="alert"
+                        className="mt-2 text-xs text-danger"
+                      >
+                        {fieldErrors.terms}
+                      </p>
+                    )}
+                  </div>
 
                   <div className="flex justify-between gap-3 border-t border-border pt-5">
                     <Button variant="ghost" size="md" onClick={() => goTo(1)}>
                       ← Your details
                     </Button>
-                    <Button size="md" disabled={!terms} onClick={submit}>
+                    <Button type="submit" size="md">
                       Send request on WhatsApp
                     </Button>
                   </div>
-                </section>
+                </form>
               )}
             </motion.div>
           </AnimatePresence>

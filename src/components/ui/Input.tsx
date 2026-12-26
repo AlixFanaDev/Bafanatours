@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 /* Shared field chrome -------------------------------------------------- */
 
 const fieldBase =
-  "w-full rounded-xl border border-border bg-surface-2 px-4 text-sm text-text " +
+  "w-full rounded-xl border border-field-border bg-surface-2 px-4 text-sm text-text " +
   "placeholder:text-subtle transition-colors duration-200 " +
   "focus:border-accent-ink focus:outline-none focus:ring-2 focus:ring-accent-ink/25 " +
   "disabled:opacity-60 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger/25";
@@ -28,21 +28,38 @@ interface FieldShellProps {
   control: ReactNode;
 }
 
-function FieldShell({ label, hint, error, id, control, className }: FieldShellProps) {
+/** Id of the message shown under a field, so the control can point at it. */
+const messageId = (id: string, error?: string, hint?: string) =>
+  error ? `${id}-error` : hint ? `${id}-hint` : undefined;
+
+function FieldShell({
+  label,
+  hint,
+  error,
+  required,
+  id,
+  control,
+  className,
+}: FieldShellProps) {
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       {label && (
         <label htmlFor={id} className="text-sm font-medium text-text">
           {label}
+          {required && <span aria-hidden="true"> *</span>}
         </label>
       )}
       {control}
       {error ? (
-        <p role="alert" className="text-xs text-danger">
+        <p id={`${id}-error`} role="alert" className="text-xs text-danger">
           {error}
         </p>
       ) : (
-        hint && <p className="text-xs text-subtle">{hint}</p>
+        hint && (
+          <p id={`${id}-hint`} className="text-xs text-subtle">
+            {hint}
+          </p>
+        )
       )}
     </div>
   );
@@ -75,6 +92,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         id={id}
         required={required}
         aria-invalid={error ? true : undefined}
+        aria-describedby={messageId(id, error, hint)}
         className={cn(fieldBase, controlHeight, "pl-10", className)}
         {...props}
       />
@@ -85,12 +103,22 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       id={id}
       required={required}
       aria-invalid={error ? true : undefined}
+      aria-describedby={messageId(id, error, hint)}
       className={cn(fieldBase, controlHeight, className)}
       {...props}
     />
   );
 
-  return <FieldShell label={label} hint={hint} error={error} id={id} control={control} />;
+  return (
+    <FieldShell
+      label={label}
+      hint={hint}
+      error={error}
+      required={required}
+      id={id}
+      control={control}
+    />
+  );
 });
 
 /* Textarea ------------------------------------------------------------- */
@@ -114,12 +142,22 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       id={id}
       required={required}
       aria-invalid={error ? true : undefined}
+      aria-describedby={messageId(id, error, hint)}
       className={cn(fieldBase, "min-h-28 resize-y py-3", className)}
       {...props}
     />
   );
 
-  return <FieldShell label={label} hint={hint} error={error} id={id} control={control} />;
+  return (
+    <FieldShell
+      label={label}
+      hint={hint}
+      error={error}
+      required={required}
+      id={id}
+      control={control}
+    />
+  );
 });
 
 /* Select --------------------------------------------------------------- */
@@ -131,7 +169,7 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { label, hint, error, className, children, id: providedId, ...props },
+  { label, hint, error, className, children, id: providedId, required, ...props },
   ref,
 ) {
   const autoId = useId();
@@ -141,7 +179,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
     <select
       ref={ref}
       id={id}
+      required={required}
       aria-invalid={error ? true : undefined}
+      aria-describedby={messageId(id, error, hint)}
       className={cn(
         fieldBase,
         controlHeight,
@@ -154,5 +194,14 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
     </select>
   );
 
-  return <FieldShell label={label} hint={hint} error={error} id={id} control={control} />;
+  return (
+    <FieldShell
+      label={label}
+      hint={hint}
+      error={error}
+      required={required}
+      id={id}
+      control={control}
+    />
+  );
 });

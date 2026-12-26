@@ -21,6 +21,8 @@ export function formatDeparture(iso: string, locale = "en-GB") {
     weekday: "short",
     day: "numeric",
     month: "short",
+    // the ISO day is parsed as UTC; local time would show the day before in the US
+    timeZone: "UTC",
   });
 }
 

@@ -18,7 +18,6 @@ export const siteConfig = {
   url: siteUrl,
   locale: "en_GB",
   localeCode: "en-GB",
-  email: "info@bafanatours.com",
   phone: "+212 611 161 201",
   whatsapp: "212611161201",
   address: {

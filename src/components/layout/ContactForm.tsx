@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { Button, Input, Select, Textarea } from "@/components/ui";
+import { siteConfig } from "@/config/site";
 import { enquiryLinks, type EnquiryLinks } from "@/lib/enquiry";
 
-/** Contact form — hands the message to WhatsApp (or email), pre-filled. */
+/** Contact form — hands the message to WhatsApp, pre-filled. */
 export function ContactForm() {
   const [links, setLinks] = useState<EnquiryLinks | null>(null);
 
@@ -96,10 +97,10 @@ export function ContactForm() {
             </a>{" "}
             or{" "}
             <a
-              href={links.email}
+              href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
               className="text-accent-ink underline underline-offset-4"
             >
-              send it by email
+              call {siteConfig.phone}
             </a>
             .
           </p>

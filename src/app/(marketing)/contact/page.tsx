@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Container, SectionHeading } from "@/components/ui";
 import { FadeIn } from "@/components/animations";
 import { ContactForm } from "@/components/layout/ContactForm";
-import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact — talk to a guide in Merzouga",
@@ -34,13 +33,6 @@ const CONTACTS = [
     href: "tel:+212653173248",
     note: "Ksar Khamlia, Merzouga, Morocco",
     icon: PHONE_ICON,
-  },
-  {
-    label: "Email",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
-    note: "Questions, bookings, photos and stories",
-    icon: MAIL_ICON,
   },
   {
     label: "Abdelali — web developer",

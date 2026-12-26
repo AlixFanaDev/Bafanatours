@@ -16,7 +16,7 @@ const SECTIONS: LegalSection[] = [
     title: "Who we are",
     paragraphs: [
       "Bafanatours is a family-run travel agency run by the Ait Hammi family, Ksar El Khamlia, Merzouga 52202, Morocco. For data-protection purposes we are the controller of the personal data described in this policy.",
-      "You can reach us at info@bafanatours.com or +212 611 161 201, and through the contact page on this site.",
+      "You can reach us by phone or WhatsApp at +212 611 161 201, and through the contact page on this site.",
     ],
   },
   {
@@ -136,7 +136,7 @@ const SECTIONS: LegalSection[] = [
     id: "contact",
     title: "Contact and complaints",
     paragraphs: [
-      "Questions, requests or complaints go to info@bafanatours.com (or +212 611 161 201). We answer within 30 days. If you're not happy with our reply, you can escalate to the CNDP or your local supervisory authority.",
+      "Questions, requests or complaints go to +212 611 161 201, by phone or WhatsApp. We answer within 30 days. If you're not happy with our reply, you can escalate to the CNDP or your local supervisory authority.",
     ],
   },
 ];

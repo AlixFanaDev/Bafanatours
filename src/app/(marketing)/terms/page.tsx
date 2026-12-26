@@ -15,7 +15,7 @@ const SECTIONS: LegalSection[] = [
     id: "about",
     title: "About these terms",
     paragraphs: [
-      "These terms govern your use of this website and any tour you book with Bafanatours, a family-run travel agency operated by the Ait Hammi family, Ksar El Khamlia, Merzouga 52202, Morocco (info@bafanatours.com, +212 611 161 201).",
+      "These terms govern your use of this website and any tour you book with Bafanatours, a family-run travel agency operated by the Ait Hammi family, Ksar El Khamlia, Merzouga 52202, Morocco (+212 611 161 201).",
       "By using the site, submitting an enquiry or confirming a booking, you accept these terms. If you book on behalf of other travellers, you confirm that you're authorised to accept them for everyone in your group.",
       "Where a written booking confirmation says something different from these terms, the confirmation takes priority for that booking.",
     ],
@@ -25,7 +25,7 @@ const SECTIONS: LegalSection[] = [
     title: "How a booking is made",
     paragraphs: ["A reservation happens in four steps:"],
     list: [
-      "You send an enquiry — through the booking form, email, WhatsApp or phone. An enquiry is a request, not a reservation.",
+      "You send an enquiry — through the booking form, WhatsApp or phone. An enquiry is a request, not a reservation.",
       "We reply with availability, the price and exactly what is and isn't included (the “offer”), usually within one working day.",
       "You confirm the offer and we send written confirmation by email or WhatsApp. Any deposit we ask for is due at this point.",
       "The booking is confirmed once that confirmation is sent and any requested deposit has been received. You must be at least 18 to book.",
@@ -55,7 +55,7 @@ const SECTIONS: LegalSection[] = [
     id: "changes-by-you",
     title: "Changes and cancellations by you",
     paragraphs: [
-      "Ask for a change or cancellation as early as you can, by email or WhatsApp, and we'll confirm receipt in writing.",
+      "Ask for a change or cancellation as early as you can, by WhatsApp, and we'll confirm receipt in writing.",
       "The cancellation terms for your booking are the ones stated in your booking confirmation. Where they aren't specified, we'll first try to move your dates or find someone to take your place — in most cases that costs you nothing beyond unrecoverable amounts.",
       "If we can't rearrange, amounts we've already committed to on your behalf (accommodation, camps, permits, private transport) may not be recoverable, and we'll show you what they were.",
       "If you don't show up without telling us, that counts as a cancellation.",
@@ -132,7 +132,7 @@ const SECTIONS: LegalSection[] = [
     id: "law",
     title: "Governing law and disputes",
     paragraphs: [
-      "These terms are governed by the laws of the Kingdom of Morocco. If something goes wrong, please contact us first — most issues are resolved with one email, and we'd much rather fix things than argue.",
+      "These terms are governed by the laws of the Kingdom of Morocco. If something goes wrong, please contact us first — most issues are resolved with one message, and we'd much rather fix things than argue.",
       "If we can't settle a dispute amicably, it goes to the competent courts of Morocco (our agency is based in Errachidia province).",
     ],
   },

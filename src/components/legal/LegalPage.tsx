@@ -109,20 +109,10 @@ export function LegalPage({ title, intro, updated, sections, related }: LegalPag
                   Questions about this document?
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Write to{" "}
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="text-text underline underline-offset-4 transition-colors hover:text-accent-ink"
-                  >
-                    {siteConfig.email}
-                  </a>{" "}
-                  or message us on WhatsApp — a guide from the family answers, usually
-                  within one working day.
+                  Message us on WhatsApp — a guide from the family answers, usually within
+                  one working day.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <Button href={`mailto:${siteConfig.email}`} variant="outline" size="sm">
-                    Email us
-                  </Button>
                   <Button
                     href={`https://wa.me/${siteConfig.whatsapp}`}
                     variant="outline"

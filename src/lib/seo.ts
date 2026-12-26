@@ -26,7 +26,6 @@ export const organizationJsonLd = () => ({
   "@type": "TravelAgency",
   name: siteConfig.name,
   url: siteConfig.url,
-  email: siteConfig.email,
   telephone: siteConfig.phone,
   slogan: siteConfig.tagline,
   address: {

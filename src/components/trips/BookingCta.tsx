@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Button, Badge, CheckIcon } from "@/components/ui";
-import { pluralize, todayISO } from "@/lib/utils";
+import { TravelerStepper } from "@/components/booking/TravelerStepper";
+import { Button, Badge, CheckIcon, Input } from "@/components/ui";
+import { todayISO } from "@/lib/utils";
 import type { Trip } from "@/types/trip";
 
 interface BookingCtaProps {
@@ -32,51 +33,18 @@ export function BookingCta({ trip }: BookingCtaProps) {
       <p className="text-xs tracking-wide text-subtle uppercase">Request your place</p>
 
       <div className="mt-5 space-y-4">
-        <label className="block">
-          <span className="text-sm font-medium">Departure date</span>
-          <input
-            type="date"
-            value={date}
-            min={todayISO()}
-            onChange={(event) => setDate(event.target.value)}
-            className="mt-1.5 h-11 w-full rounded-xl border border-border bg-surface-2 px-3 text-sm text-text focus:border-accent-ink focus:outline-none"
-          />
-        </label>
+        <Input
+          label="Departure date"
+          type="date"
+          value={date}
+          min={todayISO()}
+          onChange={(event) => setDate(event.target.value)}
+        />
 
-        <div>
-          <span className="text-sm font-medium">Travelers</span>
-          <div className="mt-1.5 flex items-center justify-between rounded-xl border border-border bg-surface-2 px-3">
-            <button
-              type="button"
-              onClick={() => setPax((value) => Math.max(1, value - 1))}
-              disabled={pax <= 1}
-              aria-label="Remove one traveler"
-              className="grid size-9 place-items-center rounded-lg text-lg text-muted transition-colors hover:bg-surface-3 hover:text-text disabled:opacity-40"
-            >
-              −
-            </button>
-            <span className="text-sm font-medium" aria-live="polite">
-              {pax} {pluralize(pax, "traveler")}
-            </span>
-            <button
-              type="button"
-              onClick={() => setPax((value) => Math.min(trip.maxGroupSize, value + 1))}
-              disabled={pax >= trip.maxGroupSize}
-              aria-label="Add one traveler"
-              className="grid size-9 place-items-center rounded-lg text-lg text-muted transition-colors hover:bg-surface-3 hover:text-text disabled:opacity-40"
-            >
-              +
-            </button>
-          </div>
-        </div>
+        <TravelerStepper value={pax} max={trip.maxGroupSize} onChange={setPax} />
 
-        <Button
-          href={bookingHref}
-          size="lg"
-          className="w-full"
-          withArrow
-          disabled={!date}
-        >
+        {/* the booking form asks for the date if it is still empty */}
+        <Button href={bookingHref} size="lg" className="w-full" withArrow>
           Book
         </Button>
 

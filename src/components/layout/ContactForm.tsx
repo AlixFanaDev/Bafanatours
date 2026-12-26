@@ -11,7 +11,21 @@ export function ContactForm() {
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+
+    // `required` accepts spaces, which would send an empty message
+    const blank = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+        "input[required], textarea[required]",
+      ),
+    ).find((control) => !control.value.trim());
+    if (blank) {
+      blank.setCustomValidity("Please fill out this field.");
+      blank.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
     const field = (name: string) => String(data.get(name) ?? "").trim();
     const phone = field("phone");
 
@@ -28,8 +42,11 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
+      onInput={(event) => (event.target as HTMLInputElement).setCustomValidity("")}
       className="space-y-5 rounded-2xl border border-border bg-surface p-6"
     >
+      <p className="text-xs text-subtle">Fields marked * are required.</p>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <Input
           label="Name"
